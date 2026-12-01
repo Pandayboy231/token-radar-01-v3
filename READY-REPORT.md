@@ -168,4 +168,27 @@ node scripts/validate.ts --input <path-to-snapshot.json>
 
 ## 9. Local Transcript Bundle & `makefun check` Verification
 
-*(Updated immediately after committing and running `makefun bundle` + `makefun check` against the live kit CLI.)*
+Tested locally against the live unpacked kit CLI (`cli/makefun.mjs`, `MAKEFUN_OFFLINE=1`) on commit `afbc46a`:
+
+- **Bundle route:** `node <kit>/cli/makefun.mjs bundle --repo e:\make.fun\token-radar-01-fresh-20261201 --no-discover --session <parent transcript_full.jsonl> --session <10 mock-judge child transcript_full.jsonl files> --harness antigravity --harness-version 2.37.0.0 --provider google --model gemini-4-neon-high --effort high --mcp none --gap "system-prompt=Antigravity harness does not write or expose its system prompt in session logs" --out work\transcripts-v2-local.tar.gz`
+- **Local `makefun check` result:** **`14 passed, 0 failed, 6 skipped, 5 checked at submission`** (`CHECK_EXIT=0`):
+  - `competition_open`: PASS
+  - `snapshot`: PASS (`34` tracked files, `1,531,773` bytes)
+  - `license_osi`: PASS (`SPDX-License-Identifier: MIT`)
+  - `entrypoint`: PASS (`main.ts` -> `node22`)
+  - `transcripts_present` & `transcripts_recorded`: PASS (`11` authentic Antigravity sessions parsed — parent + all 10 mock-judge children; zero unrelated chats)
+  - `thinking_wellformed`: PASS (`11` sessions, `441` messages, ordered timestamps, `278` matched tool results)
+  - `thinking_in_window`: PASS (all timestamps within competition window)
+  - `thinking_reproduces`: PASS (**`4,053 / 4,653` lines = `87.1%` authored**, `0` pasted; threshold `>= 30%`; `main.ts` has `135` authored lines)
+  - `thinking_turns`: PASS (`97` assistant turns, `>= 5` required)
+  - `thinking_priced`: PASS (`131` usage records priced to known model)
+  - `thinking_revised`: PASS (multi-turn iterative editing verified)
+  - `transcripts_run_record`: PASS (declared truthful `system-prompt` gap accepted and prize-eligible; `--mcp none`)
+  - `thinking_own_work`: PASS (`4,053 / 4,653` agent's own writing; `0` lines from other entries; `0` from downloads)
+- **Privacy & inspection notes for human review before any future upload:**
+  - `work/transcripts-v2-local.tar.gz` (`801,809` bytes) is **gitignored** and excluded from the repository commit.
+  - Built-in redaction removed `5` email addresses, `356` home paths, `3` usernames, and `6` credential-pattern matches; post-pack archive scan found `0` raw home usernames, `0` hex private keys, and `0` `sk-`/`ghp_` tokens.
+  - `gitleaks` is not installed locally (the submission server runs `gitleaks` at upload time); install/run `gitleaks` locally if you want a matching secret scan before submitting.
+  - `makefun bundle` automatically collected `24` user-level `SKILL.md` files from `~/.gemini/config/skills/` as instruction context; review that list in the archive before any human-authorized submission.
+  - `makefun check` emitted a non-blocking informational note about 10 subagent IDs despite all 10 child `transcript_full.jsonl` files being packed and parsed (`11 sessions`); re-bundle after any final human commit (for example, adding `.makefun/owner.json` or updating `READY-REPORT.md`) before submitting.
+  - Reminder: if submitting after the announced **3 December** rule cutoff, re-check the live `RULES.txt` / CLI regarding any system-prompt or source-bundle rule updates before publishing.
