@@ -435,9 +435,9 @@ def main() -> None:
     }
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    (DATA_DIR / "snapshot-audit.json").write_text(json.dumps(audit, indent=2) + "\n", encoding="utf-8")
-    (DATA_DIR / "classification.json").write_text(json.dumps(classification, indent=2) + "\n", encoding="utf-8")
-    (DATA_DIR / "sources.json").write_text(json.dumps(SOURCES, indent=2) + "\n", encoding="utf-8")
+    (DATA_DIR / "snapshot-audit.json").write_text(json.dumps(audit, separators=(",", ":")) + "\n", encoding="utf-8")
+    (DATA_DIR / "classification.json").write_text(json.dumps(classification, separators=(",", ":")) + "\n", encoding="utf-8")
+    (DATA_DIR / "sources.json").write_text(json.dumps(SOURCES, separators=(",", ":")) + "\n", encoding="utf-8")
 
     print("=== M1 CENSUS SUMMARY ===")
     print(f"Total protocols: {len(prots)} (reconciled sum={sum(state_counts.values())})")

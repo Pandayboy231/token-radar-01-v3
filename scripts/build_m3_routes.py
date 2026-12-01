@@ -1773,7 +1773,7 @@ def main() -> None:
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     AUDIT_DIR.mkdir(parents=True, exist_ok=True)
-    (DATA_DIR / "routes.json").write_text(json.dumps(routes, indent=2) + "\n", encoding="utf-8")
+    (DATA_DIR / "routes.json").write_text(json.dumps(routes, separators=(",", ":")) + "\n", encoding="utf-8")
 
     audit = {
         "total_ranked_routes": len(routes),

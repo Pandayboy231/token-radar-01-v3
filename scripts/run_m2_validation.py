@@ -270,7 +270,7 @@ def main() -> None:
         }
         for r in peers
     ]
-    (DATA_DIR / "peer-groups.json").write_text(json.dumps(peer_groups, indent=2) + "\n", encoding="utf-8")
+    (DATA_DIR / "peer-groups.json").write_text(json.dumps(peer_groups, separators=(",", ":")) + "\n", encoding="utf-8")
 
     fold_map = deterministic_folds(peers, k=5)
     fold_summary = {
@@ -280,7 +280,7 @@ def main() -> None:
         "recent_stress_count": sum(1 for r in peers if r["listed_at"] is not None and r["listed_at"] >= RECENT_CUTOFF),
         "assignments": fold_map,
     }
-    (DATA_DIR / "folds.json").write_text(json.dumps(fold_summary, indent=2) + "\n", encoding="utf-8")
+    (DATA_DIR / "folds.json").write_text(json.dumps(fold_summary, separators=(",", ":")) + "\n", encoding="utf-8")
 
     # 1. Run 5-fold outer CV for every preregistered candidate (complete experiment ledger)
     ledger: list[dict[str, Any]] = []
@@ -487,7 +487,7 @@ def main() -> None:
         "dominant_peer_sensitivity": most_influential_peer,
         "category_oof_breakdown": cat_breakdown,
     }
-    (DATA_DIR / "model-validation.json").write_text(json.dumps(validation, indent=2) + "\n", encoding="utf-8")
+    (DATA_DIR / "model-validation.json").write_text(json.dumps(validation, separators=(",", ":")) + "\n", encoding="utf-8")
 
     # Locked model artifact
     snap_sha = hashlib.sha256(SNAP_PATH.read_bytes()).hexdigest()
@@ -523,7 +523,7 @@ def main() -> None:
             },
         },
     }
-    (DATA_DIR / "locked-model.json").write_text(json.dumps(locked, indent=2) + "\n", encoding="utf-8")
+    (DATA_DIR / "locked-model.json").write_text(json.dumps(locked, separators=(",", ":")) + "\n", encoding="utf-8")
 
     print("=== M2 VALIDATION SUMMARY ===")
     print(f"Peers: {len(peers)} (recent stress n={len(stress_recent)})")
