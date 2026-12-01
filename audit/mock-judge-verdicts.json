@@ -1,0 +1,83 @@
+{
+  "surrogate_disclaimer": "Surrogate evaluation run via independent read-only Antigravity subagents (one active at a time, fresh context per call, zero real GLM or official judge gateway calls). Does not predict official Bradley-Terry rating, 90% CI, or leaderboard place.",
+  "scoring_formula": "Candidate win margin m => 0.5 + 0.1*m; loss margin m => 0.5 - 0.1*m; pair-game score = mean of A/B and reversed B/A aligned scores.",
+  "full_dossier_comparisons": [
+    {
+      "pair_id": "pair1_v1_vs_kit_starter",
+      "mode": "full-dossier",
+      "candidate": { "label": "candidate_v1", "dossier_sha256": "d31d6f7fa5655a7dc00b460db62d8976f4e4df285c8f8d7da1d6bc715332f9dd" },
+      "comparator": { "label": "official_kit_starter", "dossier_sha256": "1c30cf47decc87e6" },
+      "calls": [
+        { "order": "A=candidate_v1, B=kit_starter", "child_id": "ff3935f3-aeb3-419a-bdf6-25875f1acdfc", "status": "verdict", "winner": "A", "margin": 4, "first_decisive_criterion": 1, "candidate_aligned_score": 0.9 },
+        { "order": "A=kit_starter, B=candidate_v1", "child_id": "8a18dfc3-17c0-4b21-a737-558ec1487de3", "status": "verdict", "winner": "B", "margin": 4, "first_decisive_criterion": 1, "candidate_aligned_score": 0.9 }
+      ],
+      "pair_game_score": 0.9,
+      "order_agreement": true,
+      "decisive_findings_addressed_in_v2": [
+        "Grouped assignFolds() explicitly by unique family_id",
+        "Computed live leave-one-out dominant-peer slope sensitivity (domPeer) in radar.js",
+        "Added Verify Docs (94) route filter pill to complete 58+94+20=172 partition",
+        "Added 50-row pagination to renderCensusView() across all 758 records",
+        "Preserved keyboard focus on edited scenario inputs in renderDetail()"
+      ]
+    },
+    {
+      "pair_id": "pair5_v2_vs_v1",
+      "mode": "full-dossier",
+      "candidate": { "label": "candidate_v2", "dossier_sha256": "5ff96442266bf4c12b48029c49b3cd9de056b7986a5af104b575fa7463090f8b" },
+      "comparator": { "label": "candidate_v1", "dossier_sha256": "d31d6f7fa5655a7dc00b460db62d8976f4e4df285c8f8d7da1d6bc715332f9dd" },
+      "calls": [
+        { "order": "A=candidate_v2, B=candidate_v1", "child_id": "cd4d21c9-6527-4269-a008-7dd23beaa469", "status": "verdict", "winner": "A", "margin": 2, "first_decisive_criterion": 1, "candidate_aligned_score": 0.7 },
+        { "order": "A=candidate_v1, B=candidate_v2", "child_id": "fb479e32-20da-415a-b2ff-4a142c4240e5", "status": "verdict", "winner": "B", "margin": 2, "first_decisive_criterion": 1, "candidate_aligned_score": 0.7 }
+      ],
+      "pair_game_score": 0.7,
+      "order_agreement": true,
+      "remaining_minor_suggestions": [
+        "Dynamic interpolation of M4/M5 recent-stress text in renderModelView()",
+        "Census tab search/rule_id filter",
+        "Distinct family count label in topbar pill (currently equal to 89 peers on this snapshot)"
+      ]
+    }
+  ],
+  "cover_only_comparisons": [
+    {
+      "pair_id": "pair2_v1_vs_leader_rank1_kiencx",
+      "mode": "cover-only",
+      "scope_warning": "Presentation evidence only; rival full source and dossiers are private and uninspected.",
+      "candidate_cover": "screenshots/1-board.png (v1)",
+      "comparator_cover": "research/leaders/rank-1-cover.webp (kiencx)",
+      "calls": [
+        { "order": "A=candidate_v1, B=rank1", "child_id": "c3cab162-6c05-4724-97d8-6e01847eb355", "status": "verdict", "winner": "A", "margin": 3, "first_decisive_criterion": 2, "candidate_aligned_score": 0.8 },
+        { "order": "A=rank1, B=candidate_v1", "child_id": "ea8e4b83-96a9-4c13-b3bc-6241cbc6bfd5", "status": "verdict", "winner": "B", "margin": 4, "first_decisive_criterion": 2, "candidate_aligned_score": 0.9 }
+      ],
+      "pair_game_score": 0.85,
+      "order_agreement": true
+    },
+    {
+      "pair_id": "pair3_v1_vs_leader_rank2_beni1997",
+      "mode": "cover-only",
+      "scope_warning": "Presentation evidence only; rival full source and dossiers are private and uninspected.",
+      "candidate_cover": "screenshots/1-board.png (v1)",
+      "comparator_cover": "research/leaders/rank-2-cover.webp (beni-1997)",
+      "calls": [
+        { "order": "A=candidate_v1, B=rank2", "child_id": "3e92c43f-a975-4c6e-b782-d014d7a03727", "status": "verdict", "winner": "A", "margin": 3, "first_decisive_criterion": 2, "candidate_aligned_score": 0.8 },
+        { "order": "A=rank2, B=candidate_v1", "child_id": "004fdae6-efee-400b-925e-cafd6974befe", "status": "verdict", "winner": "B", "margin": 3, "first_decisive_criterion": 2, "candidate_aligned_score": 0.8 }
+      ],
+      "pair_game_score": 0.8,
+      "order_agreement": true
+    },
+    {
+      "pair_id": "pair4_v1_vs_leader_rank3_nyx77",
+      "mode": "cover-only",
+      "scope_warning": "Presentation evidence only; rival full source and dossiers are private and uninspected.",
+      "candidate_cover": "screenshots/1-board.png (v1)",
+      "comparator_cover": "research/leaders/rank-3-cover.webp (nyx77)",
+      "calls": [
+        { "order": "A=candidate_v1, B=rank3", "child_id": "ee11717d-08b1-4e42-91d7-18de0ce2dda7", "status": "verdict", "winner": "A", "margin": 3, "first_decisive_criterion": 2, "candidate_aligned_score": 0.8 },
+        { "order": "A=rank3, B=candidate_v1", "child_id": "3dcbd8a8-b92b-46d3-b3bb-f582cf56f82c", "status": "verdict", "winner": "B", "margin": 3, "first_decisive_criterion": 2, "candidate_aligned_score": 0.8 }
+      ],
+      "pair_game_score": 0.8,
+      "order_agreement": true
+    }
+  ]
+}

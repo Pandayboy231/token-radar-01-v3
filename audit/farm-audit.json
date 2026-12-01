@@ -1,0 +1,29 @@
+{
+  "total_ranked_routes": 172,
+  "watchlist_verified_or_research_only": 40,
+  "top30_verified_or_research_only": 30,
+  "evidence_level_counts": {
+    "verified_primary": 58,
+    "research_only": 20,
+    "snapshot_derived_verify": 94
+  },
+  "route_type_counts": {
+    "curator_market": 33,
+    "allocator_vault": 45,
+    "research_only": 20,
+    "prediction_market": 2,
+    "rwa_onboarding": 5,
+    "lending_supply": 21,
+    "restaking": 11,
+    "basis_stablecoin": 4,
+    "derivatives": 12,
+    "network_participation": 1,
+    "dex_liquidity": 18
+  },
+  "step_count_per_row": 4,
+  "step_char_min": 157,
+  "step_char_max": 395,
+  "unique_step_strings": 654,
+  "total_step_strings": 688,
+  "uniqueness_ratio": 0.9506
+}

@@ -1,0 +1,7 @@
+output/
+output-a/
+output-b/
+preview/
+work/
+*.tar.gz
+*.log

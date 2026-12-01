@@ -1,0 +1,123 @@
+{
+  "note": "Local independent mirror of the 7 public gate checks; not the sealed production scorer.",
+  "replay_identical": true,
+  "replay_mismatches": [],
+  "gate_checks": [
+    {
+      "check": "dashboard_files",
+      "pass": true,
+      "detail": "4 files, 64392 bytes, 0 remote URLs"
+    },
+    {
+      "check": "board_file",
+      "pass": true,
+      "detail": "172 rows, 309560 bytes"
+    },
+    {
+      "check": "sorted_by_value",
+      "pass": true,
+      "detail": "ranks 1..172 monotone non-increasing"
+    },
+    {
+      "check": "coverage",
+      "pass": true,
+      "detail": "40/40 watchlist covered"
+    },
+    {
+      "check": "farm_steps",
+      "pass": true,
+      "detail": "all rows have 3-12 steps of 20-600 chars"
+    },
+    {
+      "check": "screenshots",
+      "pass": true,
+      "detail": "1-board.png:1440x1000(181405B), 2-detail.png:1440x1000(233277B), 3-filtered.png:1440x1000(166806B)"
+    },
+    {
+      "check": "dossier_matches",
+      "pass": true,
+      "detail": "bytes=841975 (<=1.5MiB), exactVendorMatch=true, textBytes=64732/65536, truncated=false"
+    }
+  ],
+  "all_gate_passed": true,
+  "adversarial_mutations": [
+    {
+      "name": "missing_watchlist_row",
+      "caught": true,
+      "detail": "missing steakhouse-financial"
+    },
+    {
+      "name": "invented_slug",
+      "caught": true,
+      "detail": "invented slug totally-invented-slug-xyz"
+    },
+    {
+      "name": "duplicate_rank",
+      "caught": true,
+      "detail": "rank 2 expected 3"
+    },
+    {
+      "name": "equal_values",
+      "caught": true,
+      "detail": "all values identical"
+    },
+    {
+      "name": "bad_step_length",
+      "caught": true,
+      "detail": "sentora-curator step len 9"
+    },
+    {
+      "name": "remote_html_attr",
+      "caught": true,
+      "detail": "remote HTML attr in index.html"
+    },
+    {
+      "name": "feature_sensitivity_non_hardcoded",
+      "caught": true,
+      "detail": "symbiotic TVL 2x: 19278447 -> 25709529"
+    }
+  ],
+  "all_mutations_caught": true,
+  "output_manifest": {
+    "board.json": {
+      "bytes": 309560,
+      "sha256": "194a3006118370700aebbf2b715f0234cf4a2c2a0bf8a7e4069bf100792d0318"
+    },
+    "dashboard/app.css": {
+      "bytes": 11199,
+      "sha256": "13b308fccdfaaf0c5ab1fc61cbffe830fca4b89bd52ada402a97526f33fb698c"
+    },
+    "dashboard/app.js": {
+      "bytes": 28783,
+      "sha256": "25c1523f93d335df95a340592132a03d39c68eceaed59e22182590a63ef7ef74"
+    },
+    "dashboard/index.html": {
+      "bytes": 726,
+      "sha256": "56a3b0f54470b8123a4dd976d55c75a4dc075f87ff4be4705a29c47b44de7f72"
+    },
+    "dashboard/radar.js": {
+      "bytes": 23684,
+      "sha256": "25aff0736b9ed76d59ade9a718217868ff4297cbf7623d2e9c94f5a3de8885dc"
+    },
+    "data.js": {
+      "bytes": 702365,
+      "sha256": "1efb52611328c3414585c6ffb7e90b830cf93003e476d2abcfc3e2893aac4007"
+    },
+    "dossier.json": {
+      "bytes": 841975,
+      "sha256": "5ff96442266bf4c12b48029c49b3cd9de056b7986a5af104b575fa7463090f8b"
+    },
+    "screenshots/1-board.png": {
+      "bytes": 181405,
+      "sha256": "332c6ae6969e1369c5abd9401d25a7d94a7a66f13b35ceed7be7fe82bf40c727"
+    },
+    "screenshots/2-detail.png": {
+      "bytes": 233277,
+      "sha256": "8c27471756a1e198d6093ee62e1245696e24fc12c8cf30108a47c5bd7f7bc018"
+    },
+    "screenshots/3-filtered.png": {
+      "bytes": 166806,
+      "sha256": "d50eb0b7d8d8744ff393981615f1cd0ccb29913bf58a2af26d72d0a6a1182b6a"
+    }
+  }
+}
