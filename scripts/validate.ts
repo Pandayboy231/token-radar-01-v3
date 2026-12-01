@@ -5,8 +5,11 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { join, relative } from 'node:path';
 import { buildDossier } from '../vendor/makefun-board.ts';
+
+const require = createRequire(import.meta.url);
 
 const REPO = 'e:\\make.fun\\token-radar-01-fresh-20261201';
 const SNAP_PATH =
@@ -232,6 +235,41 @@ execFileSync('node', [join(REPO, 'main.ts'), '--input', sensSnapPath, '--output'
 const origSym = JSON.parse(readFileSync(join(outA, 'board.json'), 'utf8')).rows.find((r: { slug: string }) => r.slug === 'symbiotic').implied_value_usd;
 const newSym = JSON.parse(readFileSync(join(sensOut, 'board.json'), 'utf8')).rows.find((r: { slug: string }) => r.slug === 'symbiotic').implied_value_usd;
 mutations.push({ name: 'feature_sensitivity_non_hardcoded', caught: newSym > origSym, detail: `symbiotic TVL 2x: ${origSym} -> ${newSym}` });
+
+// 4. JS Family-Disjoint Calibration Target-Mutation Leakage Check & Python Parity Check
+const RadarEngine = require(join(REPO, 'dashboard', 'radar.js')) as {
+  assignFolds: (peers: Array<Record<string, unknown>>, k: number, salt?: string) => Record<string, number>;
+  disjointM1Calibration: (peers: Array<Record<string, unknown>>, foldMap: Record<string, number>) => {
+    hit50: number; hit80: number; cov50: number; cov80: number;
+    folds: Array<{ fold: number; coef: Record<string, number>; q: number[]; hit50: number; hit80: number }>;
+  };
+};
+const clsRows = JSON.parse(readFileSync(join(REPO, 'data', 'classification.json'), 'utf8')) as Array<Record<string, unknown>>;
+const jsPeers = clsRows.filter((r) => r.primary_state === 'peer_priced').sort((a, b) => (String(a.slug) < String(b.slug) ? -1 : 1));
+const jsFoldMap = RadarEngine.assignFolds(jsPeers, 5, 'fold-v1');
+const baseCal = RadarEngine.disjointM1Calibration(jsPeers, jsFoldMap);
+const pyMv = JSON.parse(readFileSync(join(REPO, 'data', 'model-validation.json'), 'utf8')) as {
+  family_disjoint_interval_calibration_M1: { p25_p75_hits: number; p10_p90_hits: number };
+};
+let leakFreeAll = true;
+for (let f = 0; f < 5; f++) {
+  const mutPeers = jsPeers.map((r) => (jsFoldMap[String(r.slug)] === f ? { ...r, mcap_usd: Number(r.mcap_usd) * 10 } : r));
+  const mutCal = RadarEngine.disjointM1Calibration(mutPeers, jsFoldMap);
+  const bf = baseCal.folds[f]!;
+  const mf = mutCal.folds[f]!;
+  const coefSame = JSON.stringify(bf.coef) === JSON.stringify(mf.coef);
+  const qSame = JSON.stringify(bf.q) === JSON.stringify(mf.q);
+  const hitChanged = bf.hit50 !== mf.hit50 || bf.hit80 !== mf.hit80;
+  if (!coefSame || !qSame || !hitChanged) leakFreeAll = false;
+}
+const pyParity =
+  baseCal.hit50 === pyMv.family_disjoint_interval_calibration_M1.p25_p75_hits &&
+  baseCal.hit80 === pyMv.family_disjoint_interval_calibration_M1.p10_p90_hits;
+mutations.push({
+  name: 'js_disjoint_cal_leakage_and_py_parity',
+  caught: leakFreeAll && pyParity,
+  detail: `5/5 folds leak-free=${leakFreeAll}, JS(${baseCal.hit50}/${baseCal.hit80})==Py(${pyMv.family_disjoint_interval_calibration_M1.p25_p75_hits}/${pyMv.family_disjoint_interval_calibration_M1.p10_p90_hits})=${pyParity}`,
+});
 
 // Copy output-a to canonical output/
 const finalOut = join(REPO, 'output');

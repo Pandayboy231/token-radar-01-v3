@@ -1707,7 +1707,7 @@ def build_fallback_route(p: dict[str, Any], c_row: dict[str, Any]) -> dict[str, 
 
 
 def compile_steps_preview(p: dict[str, Any], route: dict[str, Any]) -> list[str]:
-    """Mirror of the exact JS step compiler we will ship in dashboard/radar.js."""
+    """Mirror of the exact JS step compiler we ship in dashboard/radar.js."""
     if route["route_type"] == "research_only":
         steps = [
             f"Verify entity & docs ({route['site']}): {route['entry_action']} [Cost: $0 execution spend while blocked; Active time: ~{route['active_min']}m assumed research].",
@@ -1718,11 +1718,11 @@ def compile_steps_preview(p: dict[str, Any], route: dict[str, Any]) -> list[str]
     else:
         cap = route["min_capital_usd"] or 500
         tx_cost = round(route["gas_usd"] + route["bridge_fee_usd"] + cap * route["slippage_bps"] / 10000.0, 2)
-        tag = "Verified primary docs" if route["evidence_level"] == "verified_primary" else "Snapshot-derived (verify docs before funding)"
+        tag = "Verified primary docs" if route["evidence_level"] == "verified_primary" else "Provisional (verify prerequisite before funding)"
         steps = [
-            f"Prepare & verify ({tag}; {route['site']}): Fund a dedicated {route['network']} wallet with ~${cap:,} in {route['asset']} and verify official contract/app URLs. [Est. funding/bridge fee: ${route['bridge_fee_usd']:.2f}; Active: 10m].",
-            f"Execute entry ({route['product']}): {route['entry_action']} [Est. round-trip gas ({route['tx_count']} tx): ${route['gas_usd']:.2f}; Slippage assumption: {route['slippage_bps']} bps; Active: {max(10, route['active_min'] - 20)}m].",
-            f"Hold & monitor ({route['elapsed_days']}d elapsed horizon): {route['maintenance']} [Committed principal: ${cap:,} (exposed, not a fee); Est. explicit fees+slippage: ~${tx_cost:.2f}; Active: 10m/check].",
+            f"Prepare & verify ({tag}; {route['site']}): Fund a dedicated {route['network']} wallet with ~${cap:,} in {route['asset']} and verify official contract/app URLs. [Est. funding/bridge fee: ${route['bridge_fee_usd']:.2f} assumed; Active: 10m].",
+            f"Execute entry ({route['product']}): {route['entry_action']} [Est. round-trip gas ({route['tx_count']} tx): ${route['gas_usd']:.2f} assumed; Slippage assumption: {route['slippage_bps']} bps; Active: {max(10, route['active_min'] - 20)}m].",
+            f"Hold & monitor ({route['elapsed_days']}d elapsed horizon): {route['maintenance']} [Committed principal: ${cap:,} (exposed, not a fee); Est. explicit fees+slippage: ~${tx_cost:.2f} assumed; Active: 10m/check].",
             f"Exit & stop rule: {route['exit_rule']} Main risks: {route['risks']} (Incentive status: {route['incentive_status']}; no guaranteed airdrop).",
         ]
     out = []
@@ -1736,49 +1736,118 @@ def compile_steps_preview(p: dict[str, Any], route: dict[str, Any]) -> list[str]
 
 
 def main() -> None:
+    from provisional_research_data import ACCESS_DATE, PROVISIONAL_94_MAP, SPOTCHECK_EXISTING_UPDATES
+
     snap = json.loads(SNAP_PATH.read_text(encoding="utf-8"))
     by_slug = {p["slug"]: p for p in snap["protocols"]}
     cls = json.loads((DATA_DIR / "classification.json").read_text(encoding="utf-8"))
+    cls_by_slug = {r["slug"]: r for r in cls}
     ranked = [r for r in cls if r["primary_state"] in ("ranked_watchlist", "ranked_additional")]
     ranked.sort(key=lambda r: (-r["tvl_usd"], r["slug"]))
 
     routes: dict[str, dict[str, Any]] = {}
+    verif_records: list[dict[str, Any]] = []
     ev_counts = collections.Counter()
     rt_counts = collections.Counter()
+    provisional_outcomes = collections.Counter()
     step_texts_seen: set[str] = set()
     min_len, max_len = 999, 0
     wl_verified = 0
     top30_verified = 0
+    new_sources: list[dict[str, Any]] = []
 
     for idx, c_row in enumerate(ranked):
         slug = c_row["slug"]
         p = by_slug[slug]
         if slug in VERIFIED_ROUTES:
             route = dict(VERIFIED_ROUTES[slug])
+            if slug in SPOTCHECK_EXISTING_UPDATES:
+                upd = SPOTCHECK_EXISTING_UPDATES[slug]
+                for k in ("site", "product", "evidence_level", "source_url", "entry_action"):
+                    if k in upd:
+                        route[k] = upd[k]
+                route["access_date"] = ACCESS_DATE
+        elif slug in PROVISIONAL_94_MAP:
+            rec = PROVISIONAL_94_MAP[slug]
+            route = dict(rec["route"])
+            verif = dict(rec["verification"])
+            verif["rank_by_tvl"] = idx + 1
+            verif["name"] = p["name"]
+            verif["category"] = p["category"]
+            verif["tvl_usd"] = p["tvl_usd"]
+            verif_records.append(verif)
+            provisional_outcomes[verif["route_decision"]] += 1
+            # Surface newly discovered entity caveats cleanly without removing or padding rows
+            if route.get("caveat_flag") and route.get("caveat_note"):
+                cls_by_slug[slug]["status_flag"] = route["caveat_flag"]
+                cls_by_slug[slug]["ambiguity"] = True
+                cls_by_slug[slug]["entity_note"] = route["caveat_note"]
+            new_sources.append({
+                "source_id": route["source_id"],
+                "slug": slug,
+                "url": verif["source_url"],
+                "page_section": verif["page_section"],
+                "source_tier": verif["source_tier"],
+                "access_date": ACCESS_DATE,
+                "route_decision": verif["route_decision"],
+            })
         else:
             route = build_fallback_route(p, c_row)
+            assert route["evidence_level"] == "research_only", f"Unexpected non-RO fallback for {slug}"
+
         route["slug"] = slug
-        steps = compile_steps_preview(p, route)
+        # Remove helper-only keys from routes.json payload if None
+        clean_route = {k: v for k, v in route.items() if k not in ("caveat_flag", "caveat_note")}
+        steps = compile_steps_preview(p, clean_route)
         for st in steps:
             min_len = min(min_len, len(st))
             max_len = max(max_len, len(st))
             step_texts_seen.add(st)
-        routes[slug] = route
-        ev_counts[route["evidence_level"]] += 1
-        rt_counts[route["route_type"]] += 1
-        if c_row["watchlist"] and route["evidence_level"] in ("verified_primary", "research_only"):
+        routes[slug] = clean_route
+        ev_counts[clean_route["evidence_level"]] += 1
+        rt_counts[clean_route["route_type"]] += 1
+        if c_row["watchlist"] and clean_route["evidence_level"] in ("verified_primary", "research_only"):
             wl_verified += 1
-        if idx < 30 and route["evidence_level"] in ("verified_primary", "research_only"):
+        if idx < 30 and clean_route["evidence_level"] in ("verified_primary", "research_only"):
             top30_verified += 1
+
+    assert len(verif_records) == 94, f"Expected 94 provisional verification records, got {len(verif_records)}"
+
+    # Update data/classification.json with newly discovered entity caveats (keeps exact 758/758 census states)
+    (DATA_DIR / "classification.json").write_text(json.dumps(cls, separators=(",", ":")) + "\n", encoding="utf-8")
+
+    # Merge new first-party source URLs into data/sources.json idempotently
+    existing_sources = json.loads((DATA_DIR / "sources.json").read_text(encoding="utf-8"))
+    base_sources = [s for s in existing_sources if not str(s.get("source_id", "")).startswith("src-v3-")]
+    merged_sources = base_sources + new_sources
+    (DATA_DIR / "sources.json").write_text(json.dumps(merged_sources, separators=(",", ":")) + "\n", encoding="utf-8")
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     AUDIT_DIR.mkdir(parents=True, exist_ok=True)
     (DATA_DIR / "routes.json").write_text(json.dumps(routes, separators=(",", ":")) + "\n", encoding="utf-8")
 
+    route_verif_doc = {
+        "schema_version": "route-verification-v3",
+        "access_date": ACCESS_DATE,
+        "scope": "Individual research register for all 94 previously snapshot_derived_verify rows plus 5 spot-checked existing routes.",
+        "provisional_94_outcomes": dict(provisional_outcomes),
+        "updated_board_evidence_totals": dict(ev_counts),
+        "spot_checked_existing_routes": [
+            {"slug": k, "evidence_level": v["evidence_level"], "source_url": v["source_url"], "note": v["verification_note"]}
+            for k, v in SPOTCHECK_EXISTING_UPDATES.items()
+        ],
+        "records": verif_records,
+    }
+    (DATA_DIR / "route-verification.json").write_text(json.dumps(route_verif_doc, separators=(",", ":")) + "\n", encoding="utf-8")
+    # Also write readable copy at root/route-verification.json? Prompt says "Produce route-verification.json" -> write in data/ AND check naming
+    (REPO_ROOT / "route-verification.json").write_text(json.dumps(route_verif_doc, indent=2) + "\n", encoding="utf-8")
+
     audit = {
         "total_ranked_routes": len(routes),
         "watchlist_verified_or_research_only": wl_verified,
         "top30_verified_or_research_only": top30_verified,
+        "provisional_94_individually_researched": len(verif_records),
+        "provisional_94_outcomes": dict(provisional_outcomes),
         "evidence_level_counts": dict(ev_counts),
         "route_type_counts": dict(rt_counts),
         "step_count_per_row": 4,
@@ -1790,7 +1859,7 @@ def main() -> None:
     }
     (AUDIT_DIR / "farm-audit.json").write_text(json.dumps(audit, indent=2) + "\n", encoding="utf-8")
 
-    print("=== M3 ROUTE & FARM AUDIT SUMMARY ===")
+    print("=== M3 ROUTE & FARM AUDIT SUMMARY (v3) ===")
     print(json.dumps(audit, indent=2))
 
 

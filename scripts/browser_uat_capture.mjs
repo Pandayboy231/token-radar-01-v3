@@ -8,7 +8,8 @@ import { join } from 'node:path';
 
 const REPO = 'e:\\make.fun\\token-radar-01-fresh-20261201';
 const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-const PREVIEW_HTML = 'file:///e:/make.fun/token-radar-01-fresh-20261201/preview/dashboard/index.html';
+const PREVIEW_DIR = join(REPO, 'work', 'preview-v3');
+const PREVIEW_HTML = 'file:///e:/make.fun/token-radar-01-fresh-20261201/work/preview-v3/dashboard/index.html';
 const SHOTS_DIR = join(REPO, 'screenshots');
 const WORK_DIR = join(REPO, 'work');
 const AUDIT_DIR = join(REPO, 'audit');
@@ -145,12 +146,24 @@ try {
   const s1Bytes = await cdp.screenshot(join(SHOTS_DIR, '1-board.png'));
   record('capture_1_board', 'PNG <= 524288 bytes at 1440x1000', `${s1Bytes} bytes`, s1Bytes > 10000 && s1Bytes <= 524288, 'screenshots/1-board.png');
 
-  // Check Model & Census tabs
+  // Check Model & Census tabs (v3 separated estimands & zero 'single-use' wording)
   await cdp.evalJs(`document.querySelector('[data-tab="model"]').click()`);
   await sleep(250);
-  const modelRows = await cdp.evalJs(`document.querySelectorAll('.mini-table tbody tr').length`);
-  await cdp.screenshot(join(WORK_DIR, 'qa-model-tab.png'));
-  record('model_tab_ladder', '6 M0-M5 rows visible', `${modelRows} rows`, modelRows === 6, 'work/qa-model-tab.png');
+  const modelCheck = await cdp.evalJs(`(() => {
+    const txt = document.getElementById('main-content').textContent;
+    return {
+      rows: document.querySelectorAll('.mini-table tbody tr').length,
+      hasNested: txt.includes('Nested 1-SE') && txt.includes('×4.38'),
+      hasDisjoint: txt.includes('45/89 (50.6%)') && txt.includes('71/89 (79.8%)'),
+      hasBootShare: txt.includes('resample share, not a formal p-value'),
+      noSingleUse: !txt.toLowerCase().includes('single-use'),
+      hasLeakPass: txt.includes('5/5 leakage check PASS')
+    };
+  })()`);
+  await cdp.screenshot(join(WORK_DIR, 'qa-model-tab-v3.png'));
+  record('model_tab_v3_estimands', '6 ladder rows + separated Fixed/Nested/Disjoint/Boot/Leakage + no single-use', JSON.stringify(modelCheck),
+    modelCheck.rows === 6 && modelCheck.hasNested && modelCheck.hasDisjoint && modelCheck.hasBootShare && modelCheck.noSingleUse && modelCheck.hasLeakPass,
+    'work/qa-model-tab-v3.png');
 
   await cdp.evalJs(`document.querySelector('[data-tab="census"]').click()`);
   await sleep(250);
@@ -211,6 +224,47 @@ try {
   const s3Bytes = await cdp.screenshot(join(SHOTS_DIR, '3-filtered.png'));
   record('capture_3_filtered', 'PNG <= 524288 bytes at 1440x1000', `${s3Bytes} bytes`, s3Bytes > 10000 && s3Bytes <= 524288, 'screenshots/3-filtered.png');
 
+  // Test v3 Route-Status Filter Pills (100 Verified Docs + 32 Partial/Verify + 40 Research-Only = 172)
+  await cdp.evalJs(`document.querySelector('[data-action="reset"]').click()`);
+  await sleep(150);
+  const routeFilterCounts = await cdp.evalJs(`(() => {
+    const out = {};
+    for (const rf of ['verified', 'partial', 'research_only']) {
+      document.querySelector('[data-rfilter="' + rf + '"]').click();
+      out[rf] = document.querySelector('.result-meta').textContent.trim();
+      document.querySelector('[data-rfilter="' + rf + '"]').click();
+    }
+    return out;
+  })()`);
+  record('v3_route_status_filters', '100 verified, 32 partial, 40 research_only', JSON.stringify(routeFilterCounts),
+    routeFilterCounts.verified.includes('100 of 172') && routeFilterCounts.partial.includes('32 of 172') && routeFilterCounts.research_only.includes('40 of 172'));
+
+  // Test sampled revised routes: hylo-protocol (upgraded verified), bisonfi (downgraded research_only), vishwa (provisional_partial)
+  const revisedSamples = await cdp.evalJs(`(() => {
+    const res = {};
+    for (const slug of ['hylo-protocol', 'bisonfi', 'vishwa']) {
+      const s = document.getElementById('q-search');
+      s.value = slug;
+      s.dispatchEvent(new Event('input', { bubbles: true }));
+      const btn = document.querySelector('button[data-slug="' + slug + '"]');
+      if (btn) btn.click();
+      const txt = document.getElementById('detail-root').textContent;
+      res[slug] = {
+        opened: Boolean(document.querySelector('[role="dialog"]')),
+        hasExpected: slug === 'hylo-protocol' ? txt.includes('verified_primary') && txt.includes('docs.hylo.so')
+          : slug === 'bisonfi' ? txt.includes('research_only') && txt.includes('$0')
+          : txt.includes('provisional_partial') && txt.includes('vishwalab.com')
+      };
+      const cb = document.getElementById('close-detail'); if (cb) cb.click();
+    }
+    document.querySelector('[data-action="reset"]').click();
+    return res;
+  })()`);
+  record('v3_revised_route_details', 'All 3 sampled revised routes open with accurate updated evidence/docs', JSON.stringify(revisedSamples),
+    revisedSamples['hylo-protocol'].opened && revisedSamples['hylo-protocol'].hasExpected &&
+    revisedSamples.bisonfi.opened && revisedSamples.bisonfi.hasExpected &&
+    revisedSamples.vishwa.opened && revisedSamples.vishwa.hasExpected);
+
   // Test Zero-Match Empty State + Reset
   await cdp.evalJs(`(() => {
     const s = document.getElementById('q-search');
@@ -258,9 +312,9 @@ try {
   rmSync(tamperDir, { recursive: true, force: true });
   mkdirSync(join(tamperDir, 'dashboard'), { recursive: true });
   for (const f of ['index.html', 'app.css', 'app.js', 'radar.js']) {
-    copyFileSync(join(REPO, 'preview', 'dashboard', f), join(tamperDir, 'dashboard', f));
+    copyFileSync(join(PREVIEW_DIR, 'dashboard', f), join(tamperDir, 'dashboard', f));
   }
-  const origDataJs = readFileSync(join(REPO, 'preview', 'data.js'), 'utf8');
+  const origDataJs = readFileSync(join(PREVIEW_DIR, 'data.js'), 'utf8');
   // Tamper the first implied_value_usd in board_rows
   const tamperedDataJs = origDataJs.replace(/"implied_value_usd":(\d+)/, (_, n) => `"implied_value_usd":${Number(n) + 77777}`);
   writeFileSync(join(tamperDir, 'data.js'), tamperedDataJs);
@@ -277,7 +331,9 @@ try {
   cdp.close();
   const passed = checks.filter((c) => c.pass).length;
   const report = {
+    version: 'v3',
     browser: 'Microsoft Edge 158.0.4370.45 (Chromium headless CDP, offline emulation)',
+    limitations: 'Executed in headless Chromium/Edge on Windows; Firefox/Safari rendering and assistive screen-reader voice output were not tested.',
     passed, total: checks.length, all_passed: passed === checks.length, checks,
   };
   writeFileSync(join(AUDIT_DIR, 'browser-uat.json'), JSON.stringify(report, null, 2) + '\n');

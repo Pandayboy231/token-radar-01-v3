@@ -1,0 +1,80 @@
+{
+  "version": "candidate_v3",
+  "candidate_dossier_sha256": "d2c90e11420fb4ade17e956940004446c9b636a584256fd553abdc42ad95bb05",
+  "surrogate_disclaimer": "Surrogate evaluation run sequentially via independent read-only Antigravity subagents (one active at a time, fresh context per call, zero real official superbot judge or paid API calls). Does not predict official Bradley-Terry ratings, 90% CIs, or leaderboard rank.",
+  "scoring_formula": "Candidate win margin m => 0.5 + 0.1*m; loss margin m => 0.5 - 0.1*m; pair-game score = mean of A/B and reversed B/A candidate-aligned scores.",
+  "historical_verdicts_file": "audit/mock-judge-verdicts.json (preserved untouched for v1/v2)",
+  "full_dossier_comparisons": [
+    {
+      "pair_id": "v3_pair1_vs_preserved_v2",
+      "mode": "full-dossier",
+      "candidate": { "label": "candidate_v3", "dossier_sha256": "d2c90e11420fb4ade17e956940004446c9b636a584256fd553abdc42ad95bb05" },
+      "comparator": { "label": "preserved_v2", "dossier_sha256": "5ff96442266bf4c12b48029c49b3cd9de056b7986a5af104b575fa7463090f8b" },
+      "calls": [
+        { "order": "A=candidate_v3, B=preserved_v2", "child_id": "f526fe94-ecc9-4eae-bf4b-e9b324788086", "status": "verdict", "winner": "A", "margin": 2, "first_decisive_criterion": 2, "candidate_aligned_score": 0.7 },
+        { "order": "A=preserved_v2, B=candidate_v3", "child_id": "4d3611f2-0d5d-4e15-8eb3-05a0a60cc57d", "status": "verdict", "winner": "B", "margin": 2, "first_decisive_criterion": 2, "candidate_aligned_score": 0.7 }
+      ],
+      "pair_game_score": 0.7,
+      "order_agreement": true,
+      "noted_defects_in_v3": [
+        "Secondary audit stats (nested_cv5, m1_vs_m0_boot, leakage_all_pass) come from embedded P.diagnostics in ../data.js rather than live JS recomputation",
+        "Executable routes omit r.eligibility from compiled steps and pre-existing v2 verified rows omit access_date",
+        "Topbar pill interpolates cc.peer_priced twice instead of dynamically counting distinct peer family_id values",
+        "Minor UI/a11y polish: KPI 1 label wraps 'x4.38)' onto line 2; custom dialog lacks full Tab focus trap; active_min vs weekly check text nuance"
+      ]
+    },
+    {
+      "pair_id": "v3_pair2_vs_official_kit_starter",
+      "mode": "full-dossier",
+      "candidate": { "label": "candidate_v3", "dossier_sha256": "d2c90e11420fb4ade17e956940004446c9b636a584256fd553abdc42ad95bb05" },
+      "comparator": { "label": "official_kit_starter", "dossier_sha256": "1c30cf47decc87e68138c2d3dc2096a65e1f9e14ac14bbaf3302b9f2771b620d" },
+      "calls": [
+        { "order": "A=candidate_v3, B=kit_starter", "child_id": "cd3f3659-3d91-442f-aafc-2a265afebc51", "status": "verdict", "winner": "A", "margin": 4, "first_decisive_criterion": 2, "candidate_aligned_score": 0.9 },
+        { "order": "A=kit_starter, B=candidate_v3", "child_id": "73fdf65f-9f45-49ef-b9af-038966a1063f", "status": "verdict", "winner": "B", "margin": 4, "first_decisive_criterion": 2, "candidate_aligned_score": 0.9 }
+      ],
+      "pair_game_score": 0.9,
+      "order_agreement": true
+    }
+  ],
+  "cover_only_comparisons": [
+    {
+      "pair_id": "v3_pair3_cover_vs_rank1_kiencx",
+      "mode": "cover-only",
+      "scope_warning": "Presentation & displayed clarity only; rival source code, detail views, and full dossiers are private and uninspected. Does not prove hidden model correctness or true functioning.",
+      "candidate_cover": "screenshots/1-board.png (v3)",
+      "comparator_cover": "live public Rank 1 cover (kiencx, 01a1f6cf...)",
+      "calls": [
+        { "order": "A=candidate_v3, B=rank1_kiencx", "child_id": "909ecbdc-221f-49c2-973c-a086f2dfdd77", "status": "verdict", "winner": "A", "margin": 1, "first_decisive_criterion": 3, "candidate_aligned_score": 0.6 },
+        { "order": "A=rank1_kiencx, B=candidate_v3", "child_id": "d5da2e9a-413e-446d-8eaf-372466fd7632", "status": "verdict", "winner": "B", "margin": 2, "first_decisive_criterion": 3, "candidate_aligned_score": 0.7 }
+      ],
+      "pair_game_score": 0.65,
+      "order_agreement": true
+    },
+    {
+      "pair_id": "v3_pair4_cover_vs_rank2_beni1997",
+      "mode": "cover-only",
+      "scope_warning": "Presentation & displayed clarity only; rival source code, detail views, and full dossiers are private and uninspected. Order split preserved honestly (-1 / +2).",
+      "candidate_cover": "screenshots/1-board.png (v3)",
+      "comparator_cover": "live public Rank 2 cover (beni-1997, 01a21153...)",
+      "calls": [
+        { "order": "A=candidate_v3, B=rank2_beni1997", "child_id": "ae4e87ed-3247-4255-abb3-2df5cfee05fb", "status": "verdict", "winner": "B", "margin": 1, "first_decisive_criterion": 2, "candidate_aligned_score": 0.4 },
+        { "order": "A=rank2_beni1997, B=candidate_v3", "child_id": "37a0b9ae-d5a8-4302-bad7-37b4982304b2", "status": "verdict", "winner": "B", "margin": 2, "first_decisive_criterion": 3, "candidate_aligned_score": 0.7 }
+      ],
+      "pair_game_score": 0.55,
+      "order_agreement": false
+    },
+    {
+      "pair_id": "v3_pair5_cover_vs_rank3_nyx77",
+      "mode": "cover-only",
+      "scope_warning": "Presentation & displayed clarity only; rival source code, detail views, and full dossiers are private and uninspected.",
+      "candidate_cover": "screenshots/1-board.png (v3)",
+      "comparator_cover": "live public Rank 3 cover (nyx77, 01a21e35...)",
+      "calls": [
+        { "order": "A=candidate_v3, B=rank3_nyx77", "child_id": "3677afcc-45c0-432a-8ff0-70510a5262fe", "status": "verdict", "winner": "A", "margin": 1, "first_decisive_criterion": 3, "candidate_aligned_score": 0.6 },
+        { "order": "A=rank3_nyx77, B=candidate_v3", "child_id": "061fd42a-1e31-47b8-b6b9-d253a882b121", "status": "verdict", "winner": "B", "margin": 2, "first_decisive_criterion": 3, "candidate_aligned_score": 0.7 }
+      ],
+      "pair_game_score": 0.65,
+      "order_agreement": true
+    }
+  ]
+}

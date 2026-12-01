@@ -1,7 +1,9 @@
 {
+  "version": "v3",
   "browser": "Microsoft Edge 158.0.4370.45 (Chromium headless CDP, offline emulation)",
-  "passed": 19,
-  "total": 19,
+  "limitations": "Executed in headless Chromium/Edge on Windows; Firefox/Safari rendering and assistive screen-reader voice output were not tested.",
+  "passed": 21,
+  "total": 21,
   "all_passed": true,
   "checks": [
     {
@@ -42,16 +44,16 @@
     {
       "name": "capture_1_board",
       "expected": "PNG <= 524288 bytes at 1440x1000",
-      "actual": "181405 bytes",
+      "actual": "181964 bytes",
       "pass": true,
       "evidence": "screenshots/1-board.png"
     },
     {
-      "name": "model_tab_ladder",
-      "expected": "6 M0-M5 rows visible",
-      "actual": "6 rows",
+      "name": "model_tab_v3_estimands",
+      "expected": "6 ladder rows + separated Fixed/Nested/Disjoint/Boot/Leakage + no single-use",
+      "actual": "{\"rows\":6,\"hasNested\":true,\"hasDisjoint\":true,\"hasBootShare\":true,\"noSingleUse\":true,\"hasLeakPass\":true}",
       "pass": true,
-      "evidence": "work/qa-model-tab.png"
+      "evidence": "work/qa-model-tab-v3.png"
     },
     {
       "name": "census_tab_rows",
@@ -70,7 +72,7 @@
     {
       "name": "capture_2_detail",
       "expected": "PNG <= 524288 bytes at 1440x1000",
-      "actual": "233277 bytes",
+      "actual": "234832 bytes",
       "pass": true,
       "evidence": "screenshots/2-detail.png"
     },
@@ -98,9 +100,23 @@
     {
       "name": "capture_3_filtered",
       "expected": "PNG <= 524288 bytes at 1440x1000",
-      "actual": "166806 bytes",
+      "actual": "170082 bytes",
       "pass": true,
       "evidence": "screenshots/3-filtered.png"
+    },
+    {
+      "name": "v3_route_status_filters",
+      "expected": "100 verified, 32 partial, 40 research_only",
+      "actual": "{\"verified\":\"Showing 100 of 172 rows · click row for detail\",\"partial\":\"Showing 32 of 172 rows · click row for detail\",\"research_only\":\"Showing 40 of 172 rows · click row for detail\"}",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "v3_revised_route_details",
+      "expected": "All 3 sampled revised routes open with accurate updated evidence/docs",
+      "actual": "{\"hylo-protocol\":{\"opened\":true,\"hasExpected\":true},\"bisonfi\":{\"opened\":true,\"hasExpected\":true},\"vishwa\":{\"opened\":true,\"hasExpected\":true}}",
+      "pass": true,
+      "evidence": null
     },
     {
       "name": "empty_state_and_reset",

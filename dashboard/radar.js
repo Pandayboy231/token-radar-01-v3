@@ -1,7 +1,7 @@
 /* Token Radar shared pure-JS engine (Node 22 + browser file:// classic script).
  * Zero dependencies, zero network, deterministic. Computes 5-state census,
- * Huber-ridge M1 conditional valuation, M0-M5 grouped CV, recent-listing stress,
- * OOF spread calibration, farm compilation, break-even scenarios, and integrity check.
+ * Huber-ridge M1 conditional valuation, M0-M5 grouped CV, exposed recent-cohort stress,
+ * family-disjoint inner cross-fit calibration, farm compilation, scenarios, and integrity check.
  */
 (function (root) {
   'use strict';
@@ -160,16 +160,49 @@
     };
   }
 
-  function assignFolds(peers, k) {
-    const fams = [...new Set(peers.map((r) => r.family_id))].sort((a, b) => cmpStr(fnv1a32('fold-v1:' + a), fnv1a32('fold-v1:' + b)) || cmpStr(a, b));
+  function assignFolds(peers, k, salt) {
+    const tag = (salt || 'fold-v1') + ':';
+    const fams = [...new Set(peers.map((r) => r.family_id))].sort((a, b) => cmpStr(fnv1a32(tag + a), fnv1a32(tag + b)) || cmpStr(a, b));
     const famFold = Object.fromEntries(fams.map((f, i) => [f, i % k]));
     const map = {};
     peers.forEach((r) => { map[r.slug] = famFold[r.family_id]; });
     return map;
   }
 
+  function disjointM1Calibration(peers, foldMap) {
+    const m1Spec = MODEL_SPECS[1];
+    let hit50 = 0, hit80 = 0;
+    const folds = [];
+    for (let f = 0; f < 5; f++) {
+      const trOuter = peers.filter((r) => foldMap[r.slug] !== f);
+      const teOuter = peers.filter((r) => foldMap[r.slug] === f);
+      const inMap = assignFolds(trOuter, 4, 'inner-cal-v3');
+      const inRes = new Array(trOuter.length);
+      for (let g = 0; g < 4; g++) {
+        const mIn = fitModelSpec(trOuter.filter((r) => inMap[r.slug] !== g), m1Spec);
+        trOuter.forEach((r, j) => { if (inMap[r.slug] === g) inRes[j] = Math.log(r.mcap_usd) - predictLog(mIn, r); });
+      }
+      const sIn = inRes.slice().sort((a, b) => a - b);
+      const q10 = quantile(sIn, 0.1), q25 = quantile(sIn, 0.25), q75 = quantile(sIn, 0.75), q90 = quantile(sIn, 0.9);
+      const mOut = fitModelSpec(trOuter, m1Spec);
+      let fh50 = 0, fh80 = 0;
+      teOuter.forEach((r) => {
+        const e = Math.log(r.mcap_usd) - predictLog(mOut, r);
+        if (e >= q25 && e <= q75) { hit50++; fh50++; }
+        if (e >= q10 && e <= q90) { hit80++; fh80++; }
+      });
+      folds.push({ fold: f, coef: mOut.coef, q: [q10, q25, q75, q90], hit50: fh50, hit80: fh80 });
+    }
+    return {
+      n: peers.length, hit50, hit80,
+      cov50: Math.round((hit50 / peers.length) * 1000) / 1000,
+      cov80: Math.round((hit80 / peers.length) * 1000) / 1000,
+      folds
+    };
+  }
+
   function evaluateLadder(peers) {
-    const foldMap = assignFolds(peers, 5);
+    const foldMap = assignFolds(peers, 5, 'fold-v1');
     const actuals = peers.map((r) => Math.log(r.mcap_usd));
     const devOlder = peers.filter((r) => !(r.listed_at && r.listed_at >= RECENT_CUTOFF));
     const stressRecent = peers.filter((r) => Boolean(r.listed_at && r.listed_at >= RECENT_CUTOFF));
@@ -195,17 +228,7 @@
     }
 
     const sRes = m1Res.slice().sort((a, b) => a - b);
-    let hit50 = 0, hit80 = 0;
-    for (let f = 0; f < 5; f++) {
-      const tr = m1Res.filter((_, i) => foldMap[peers[i].slug] !== f).sort((a, b) => a - b);
-      const q10 = quantile(tr, 0.1), q25 = quantile(tr, 0.25), q75 = quantile(tr, 0.75), q90 = quantile(tr, 0.9);
-      m1Res.forEach((e, i) => {
-        if (foldMap[peers[i].slug] === f) {
-          if (e >= q25 && e <= q75) hit50++;
-          if (e >= q10 && e <= q90) hit80++;
-        }
-      });
-    }
+    const disj = disjointM1Calibration(peers, foldMap);
     const m1Spec = MODEL_SPECS[1], baseSlope = fullFits.M1.coef.log_tvl_100m;
     let domPeer = { slug: '', symbol: '', delta: 0 };
     peers.forEach((p, i) => {
@@ -219,8 +242,8 @@
         n: peers.length,
         mult_p10: r2(Math.exp(quantile(sRes, 0.10))), mult_p25: r2(Math.exp(quantile(sRes, 0.25))),
         mult_p75: r2(Math.exp(quantile(sRes, 0.75))), mult_p90: r2(Math.exp(quantile(sRes, 0.90))),
-        cov50: Math.round((hit50 / peers.length) * 1000) / 1000,
-        cov80: Math.round((hit80 / peers.length) * 1000) / 1000
+        disjoint_hit50: disj.hit50, disjoint_hit80: disj.hit80,
+        cov50: disj.cov50, cov80: disj.cov80
       }
     };
   }
@@ -287,13 +310,13 @@
   function compileFarmSteps(row, route) {
     const r = route || {
       site: 'defillama.com/protocol/' + row.slug, product: row.name, route_type: 'research_only',
-      network: (row.chains && row.chains[0]) || 'Primary Chain', asset: 'Verify supported asset',
-      eligibility: 'Verify official docs before funding', incentive_status: 'unconfirmed', evidence_level: 'research_only',
+      network: (row.chains && row.chains[0]) || 'Primary Chain', asset: 'Verify asset',
+      eligibility: 'Verify docs before funding', incentive_status: 'unconfirmed', evidence_level: 'research_only',
       tx_count: 0, gas_usd: 0, bridge_fee_usd: 0, slippage_bps: 0, min_capital_usd: null, active_min: 25, elapsed_days: 0,
-      entry_action: 'Verify official product page, chain, and withdrawal terms before funding.',
-      maintenance: 'Monitor official documentation for active incentive rules.',
-      exit_rule: 'Stop before funding ($0 execution spend) until primary docs confirm exit liquidity.',
-      risks: 'Unverified primary route documentation and unconfirmed token incentives.'
+      entry_action: 'Verify official product page, chain, and withdrawal terms.',
+      maintenance: 'Monitor official docs for active incentive rules.',
+      exit_rule: 'Stop before funding ($0 exec spend) until primary docs confirm exit.',
+      risks: 'Unverified primary route docs and unconfirmed token incentives.'
     };
     const steps = r.route_type === 'research_only' ? [
       `Verify entity & docs (${r.site}): ${r.entry_action} [Cost: $0 execution spend while blocked; Active time: ~${r.active_min}m assumed research].`,
@@ -303,11 +326,11 @@
     ] : (() => {
       const cap = r.min_capital_usd || 500;
       const txCost = r2(r.gas_usd + r.bridge_fee_usd + cap * r.slippage_bps / 10000);
-      const tag = r.evidence_level === 'verified_primary' ? 'Verified primary docs' : 'Snapshot-derived (verify docs before funding)';
+      const tag = r.evidence_level === 'verified_primary' ? 'Verified primary docs' : 'Provisional (verify prerequisite before funding)';
       return [
-        `Prepare & verify (${tag}; ${r.site}): Fund a dedicated ${r.network} wallet with ~$${cap.toLocaleString('en-US')} in ${r.asset} and verify official contract/app URLs. [Est. funding/bridge fee: $${r.bridge_fee_usd.toFixed(2)}; Active: 10m].`,
-        `Execute entry (${r.product}): ${r.entry_action} [Est. round-trip gas (${r.tx_count} tx): $${r.gas_usd.toFixed(2)}; Slippage assumption: ${r.slippage_bps} bps; Active: ${Math.max(10, r.active_min - 20)}m].`,
-        `Hold & monitor (${r.elapsed_days}d elapsed horizon): ${r.maintenance} [Committed principal: $${cap.toLocaleString('en-US')} (exposed, not a fee); Est. explicit fees+slippage: ~$${txCost.toFixed(2)}; Active: 10m/check].`,
+        `Prepare & verify (${tag}; ${r.site}): Fund a dedicated ${r.network} wallet with ~$${cap.toLocaleString('en-US')} in ${r.asset} and verify official contract/app URLs. [Est. funding/bridge fee: $${r.bridge_fee_usd.toFixed(2)} assumed; Active: 10m].`,
+        `Execute entry (${r.product}): ${r.entry_action} [Est. round-trip gas (${r.tx_count} tx): $${r.gas_usd.toFixed(2)} assumed; Slippage assumption: ${r.slippage_bps} bps; Active: ${Math.max(10, r.active_min - 20)}m].`,
+        `Hold & monitor (${r.elapsed_days}d elapsed horizon): ${r.maintenance} [Committed principal: $${cap.toLocaleString('en-US')} (exposed, not a fee); Est. explicit fees+slippage: ~$${txCost.toFixed(2)} assumed; Active: 10m/check].`,
         `Exit & stop rule: ${r.exit_rule} Main risks: ${r.risks} (Incentive status: ${r.incentive_status}; no guaranteed airdrop).`
       ];
     })();
@@ -341,7 +364,8 @@
     const ev = evaluateLadder(census.peers);
     const locked = ev.fullFits[ev.lockedId], routesMap = (catalogs && catalogs.routes) || {};
     const scored = census.entries.filter((e) => e.primary_state === 'ranked_watchlist' || e.primary_state === 'ranked_additional').map((e) => {
-      const implied = Math.max(1, Math.min(MAX_CAP, Math.round(Math.exp(predictLog(locked, e)))));
+      const clip = (x) => Math.max(1, Math.min(MAX_CAP, Math.round(x)));
+      const implied = clip(Math.exp(predictLog(locked, e)));
       const route = routesMap[e.slug] || null;
       const explicitEst = route && route.route_type !== 'research_only'
         ? r2(route.gas_usd + route.bridge_fee_usd + (route.min_capital_usd || 500) * (route.slippage_bps / 10000)) : 0;
@@ -356,9 +380,9 @@
         p10_usd: Math.max(1, Math.round(implied * ev.spread.mult_p10)),
         p90_usd: Math.max(1, Math.round(implied * ev.spread.mult_p90)),
         sensitivity: {
-          M2_t16: Math.max(1, Math.round(Math.exp(predictLog(ev.fullFits.M2_t16, e)))),
-          M3: Math.max(1, Math.round(Math.exp(predictLog(ev.fullFits.M3, e)))),
-          M4: Math.max(1, Math.round(Math.exp(predictLog(ev.fullFits.M4, e))))
+          M2_t16: clip(Math.exp(predictLog(ev.fullFits.M2_t16, e))),
+          M3: clip(Math.exp(predictLog(ev.fullFits.M3, e))),
+          M4: clip(Math.exp(predictLog(ev.fullFits.M4, e)))
         },
         route_type: route ? route.route_type : 'research_only',
         evidence_level: route ? route.evidence_level : 'research_only',
@@ -404,8 +428,8 @@
   }
 
   const api = {
-    VERSION: 'cond-val-v1', TVL_SCALE, RECENT_CUTOFF, MODEL_SPECS, ageDays, fnv1a32,
-    fitModelSpec, predictLog, evaluateLadder, classifyProtocols, nearestPeers,
+    VERSION: 'cond-val-v3', TVL_SCALE, RECENT_CUTOFF, MODEL_SPECS, ageDays, fnv1a32, assignFolds,
+    fitModelSpec, predictLog, disjointM1Calibration, evaluateLadder, classifyProtocols, nearestPeers,
     compileFarmSteps, computeScenarioEconomics, boardFingerprint, buildRadar, verifyIntegrity
   };
   if (typeof module === 'object' && module.exports) module.exports = api;

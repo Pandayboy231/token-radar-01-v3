@@ -1,0 +1,2144 @@
+{
+  "schema_version": "route-verification-v3",
+  "access_date": "2026-12-01",
+  "scope": "Individual research register for all 94 previously snapshot_derived_verify rows plus 5 spot-checked existing routes.",
+  "provisional_94_outcomes": {
+    "verified_primary": 43,
+    "research_only": 20,
+    "provisional_partial": 31
+  },
+  "updated_board_evidence_totals": {
+    "verified_primary": 100,
+    "research_only": 40,
+    "provisional_partial": 32
+  },
+  "spot_checked_existing_routes": [
+    {
+      "slug": "saturn",
+      "evidence_level": "verified_primary",
+      "source_url": "https://saturncredit.gitbook.io/saturn-docs",
+      "note": "Spot-checked 2026-12-01: replaced placeholder site with verified saturn.credit & GitBook docs (USDat/sUSDat)."
+    },
+    {
+      "slug": "tori-finance",
+      "evidence_level": "provisional_partial",
+      "source_url": "https://tori.finance/",
+      "note": "Spot-checked 2026-12-01: downgraded from verified_primary to provisional_partial because only marketing homepage (tori.finance) was reachable without public technical redemption docs."
+    },
+    {
+      "slug": "axis",
+      "evidence_level": "verified_primary",
+      "source_url": "https://axis.to/",
+      "note": "Spot-checked 2026-12-01: verified axis.to / docs.axis.finance USDx & async ERC-7540 sUSDx mechanics."
+    },
+    {
+      "slug": "yuzu-money",
+      "evidence_level": "verified_primary",
+      "source_url": "https://yuzu-money.gitbook.io/yuzu-money",
+      "note": "Spot-checked 2026-12-01: replaced placeholder site with verified app.yuzu.money & GitBook docs."
+    },
+    {
+      "slug": "nado-spot",
+      "evidence_level": "verified_primary",
+      "source_url": "https://nado-protocol.github.io/",
+      "note": "Spot-checked 2026-12-01: replaced DefiLlama placeholder with verified app.nado.xyz & Nado SDK docs on GitHub Pages."
+    }
+  ],
+  "records": [
+    {
+      "slug": "current",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://current-finance.gitbook.io/current",
+      "page_section": "What is Current Finance | Current Finance Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Sui isolated lending, margin, and Multiply looping markets at app.current.finance.",
+        "Points/structured rewards program documented without live governance token."
+      ],
+      "unresolved_fields": [
+        "Exact withdrawal liquidity under high pool utilization varies dynamically."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 54,
+      "name": "Current",
+      "category": "Lending",
+      "tvl_usd": 49631964
+    },
+    {
+      "slug": "arrakis-modular",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "research_only",
+      "source_url": "https://arrakis.finance/",
+      "page_section": "Arrakis Finance / Arrakis Pro (formerly PALM) (HTTP 200)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Arrakis Modular powers Arrakis Pro (rebranded from PALM), a B2B/DAO treasury-owned liquidity (TOL) market-making framework.",
+        "Vaults are typically private/custom-configured for token issuers rather than open retail farming pools."
+      ],
+      "unresolved_fields": [
+        "No verified permissionless retail airdrop-farming vault documented under Arrakis Modular."
+      ],
+      "assumptions_labeled": [
+        "Research-only active review time (minutes) is a planner assumption; execution spend is strictly $0 while blocked."
+      ],
+      "rank_by_tvl": 56,
+      "name": "Arrakis Modular",
+      "category": "Liquidity Manager",
+      "tvl_usd": 48488073
+    },
+    {
+      "slug": "shift-defi",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.shiftdefi.com/",
+      "page_section": "START HERE | Shift DeFi Documentation (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Non-custodial cross-chain yield vaults on Ethereum documented at docs.shiftdefi.com and shiftdefi.com."
+      ],
+      "unresolved_fields": [
+        "Specific vault withdrawal cooldown depends on the chosen underlying strategy."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 57,
+      "name": "Shift DeFi",
+      "category": "Yield",
+      "tvl_usd": 47599147
+    },
+    {
+      "slug": "re7-labs",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://re7labs.xyz/",
+      "page_section": "Re7 Labs + Morpho Vault Curator Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Re7 Labs (Re7 Capital) curates public non-custodial lending vaults on Morpho and Euler across Base, Ethereum, World Chain, and Starknet."
+      ],
+      "unresolved_fields": [
+        "Individual vault collateral caps and timelocks vary per Morpho/Euler deployment."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 58,
+      "name": "Re7 Labs",
+      "category": "Risk Curators",
+      "tvl_usd": 46889655
+    },
+    {
+      "slug": "vishwa",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://www.vishwalab.com/",
+      "page_section": "Vishwa Homepage (HTTP 200; technical deposit docs not linked)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Vishwa (vishwalab.com) builds Bitcoin liquidity and autonomous-agent infrastructure spanning Bitcoin and Sui."
+      ],
+      "unresolved_fields": [
+        "Public retail Anchor BTC deposit contract, minimum stake, unbonding period, and audit links not verified on first-party technical docs."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 59,
+      "name": "Vishwa",
+      "category": "Anchor BTC",
+      "tvl_usd": 45307916
+    },
+    {
+      "slug": "3f",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://3f.xyz/",
+      "page_section": "3F Homepage (HTTP 200; Morpho leveraged RWA vaults)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "3F Protocol (3f.xyz) offers Morpho-based leveraged vaults targeting tokenized RWA/yield assets on Ethereum."
+      ],
+      "unresolved_fields": [
+        "Standalone technical docs detailing exact liquidation buffers, borrow-rate caps, and unwind slippage were not publicly indexed."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 61,
+      "name": "3F",
+      "category": "Leveraged Farming",
+      "tvl_usd": 40368186
+    },
+    {
+      "slug": "ultrayield-curator",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://ultrayield.app/",
+      "page_section": "UltraYield Platform + Morpho Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "UltraYield (by Edge Capital) curates non-custodial vaults on Morpho and Euler across Base, Ethereum, HyperEVM, and Arbitrum."
+      ],
+      "unresolved_fields": [
+        "Curator-level token plans remain unconfirmed; verify exact vault fee on Morpho/Euler UI."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 62,
+      "name": "UltraYield Curator",
+      "category": "Risk Curators",
+      "tvl_usd": 40359035
+    },
+    {
+      "slug": "noon",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "research_only",
+      "source_url": "https://docs.noon.capital/",
+      "page_section": "Welcome | Noon Docs + Live $NOON Token Check (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Noon Capital (noon.capital) issues USN/sUSN multi-strategy stablecoin with 7-day unstake cooldown.",
+        "The $NOON governance token TGE has already occurred and $NOON trades live on DEXs; pre-launch beta points converted."
+      ],
+      "unresolved_fields": [
+        "Verify whether ongoing post-TGE USN/sUSN rewards justify risk vs. buying $NOON directly."
+      ],
+      "assumptions_labeled": [
+        "Research-only active review time (minutes) is a planner assumption; execution spend is strictly $0 while blocked."
+      ],
+      "rank_by_tvl": 64,
+      "name": "Noon",
+      "category": "Yield",
+      "tvl_usd": 38329220
+    },
+    {
+      "slug": "project-x",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://www.prjx.com/",
+      "page_section": "Project X Homepage (HTTP 200; HyperEVM V3 DEX)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Project X (prjx.com) is a V3 concentrated liquidity DEX on HyperEVM.",
+        "Active user incentives shifted from speculative $PRJX points toward direct USDC rewards/cashdrops."
+      ],
+      "unresolved_fields": [
+        "Public technical docs detailing exact LP fee tiers and future $PRJX token commitment not verified on first-party docs."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 66,
+      "name": "Project X",
+      "category": "Dexs",
+      "tvl_usd": 34354598
+    },
+    {
+      "slug": "plasma-saving-vaults",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://www.plasma.org/",
+      "page_section": "Plasma Portal + Veda BoringVault Docs (HTTP 200)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Plasma Saving Vaults use Veda BoringVault Teller/Accountant/BoringQueue architecture for USDT0 on Plasma."
+      ],
+      "unresolved_fields": [
+        "Exact live Plasma BoringQueue withdrawal cooldown days and Merkl reward epoch rules require direct app verification."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 69,
+      "name": "Plasma Saving Vaults",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 31744697
+    },
+    {
+      "slug": "mystic-finance-lending",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.mysticfinance.xyz/",
+      "page_section": "Introduction | Mystic Finance Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Modular lending and RWAfi markets on Flare, Plume Mainnet, and Citrea documented at docs.mysticfinance.xyz and app.mysticfinance.xyz."
+      ],
+      "unresolved_fields": [
+        "Verify exact market utilization and RWA collateral whitelists on chosen chain before sizing."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 70,
+      "name": "Mystic Finance Lending",
+      "category": "Lending",
+      "tvl_usd": 30236632
+    },
+    {
+      "slug": "hylo-protocol",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.hylo.so/introduction",
+      "page_section": "Introduction - Hylo Documentation (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Solana dual-token protocol splitting SOL LST collateral (e.g., JitoSOL) into hyUSD stablecoin (staked sHYUSD/eHYUSD) and leveraged xSOL.",
+        "Active daily XP/points program for holding hyUSD/xSOL and DeFi integrations."
+      ],
+      "unresolved_fields": [
+        "Verify current collateral ratio stability mode thresholds before minting or redeeming."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 72,
+      "name": "Hylo Protocol",
+      "category": "Dual-Token Stablecoin",
+      "tvl_usd": 29173196
+    },
+    {
+      "slug": "origami-finance",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://www.origami.finance/",
+      "page_section": "Origami Homepage (HTTP 200; docs.origami.finance unreachable)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Origami Finance offers automated folded/looped yield vaults (OPAL) on Ethereum and Berachain with Ori Points campaigns."
+      ],
+      "unresolved_fields": [
+        "Standalone docs subdomain was unreachable on 2026-12-01; verify active Ori Season status, leverage factor, and unwind fee in app."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 73,
+      "name": "Origami Finance",
+      "category": "Leveraged Farming",
+      "tvl_usd": 28834258
+    },
+    {
+      "slug": "y10k-capital",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "research_only",
+      "source_url": "https://www.yieldnetwork.io/",
+      "page_section": "Yield Network / Y10K Capital Portal (HTTP 200)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Y10K Capital is an actively managed institutional liquidity vehicle created by Yield Network and RockawayX focusing on private onchain deals and curated vaults."
+      ],
+      "unresolved_fields": [
+        "Public retail deposit access and standalone Y10K token eligibility are unverified; primary mandate is institutional/private liquidity."
+      ],
+      "assumptions_labeled": [
+        "Research-only active review time (minutes) is a planner assumption; execution spend is strictly $0 while blocked."
+      ],
+      "rank_by_tvl": 74,
+      "name": "Y10K Capital",
+      "category": "Risk Curators",
+      "tvl_usd": 28339301
+    },
+    {
+      "slug": "drakewell",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "research_only",
+      "source_url": "https://drakewell.fi/",
+      "page_section": "Drakewell Homepage (HTTP 200; institutional structured products)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Drakewell (formerly JUSD Finance, incubated by JPEG Trading) issues USDdw fixed-yield basis tokens and SPYdw hedged equity notes on Arbitrum/Ethereum/Aleo.",
+        "Primary minting and redemption target eligible institutional participants."
+      ],
+      "unresolved_fields": [
+        "Retail direct mint/redemption eligibility and standalone governance token plans are not publicly verified."
+      ],
+      "assumptions_labeled": [
+        "Research-only active review time (minutes) is a planner assumption; execution spend is strictly $0 while blocked."
+      ],
+      "rank_by_tvl": 75,
+      "name": "Drakewell",
+      "category": "Basis Trading",
+      "tvl_usd": 28230939
+    },
+    {
+      "slug": "vfat.io",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://github.com/vfat-io/sickle-public",
+      "page_section": "vfat-io/sickle-public Open-Source Contracts (HTTP 200)",
+      "source_tier": "first_party_repo",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Self-custodial Sickle smart-wallet yield auto-compounder across Base, Ethereum, Arbitrum, and 35+ EVM chains.",
+        "No native governance token exists; utility tool for zapping, compounding, and rebalancing LP farms."
+      ],
+      "unresolved_fields": [
+        "Exact underlying DEX farm risk depends on which third-party pool the user chooses."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 76,
+      "name": "vfat.io",
+      "category": "Yield Aggregator",
+      "tvl_usd": 28071625
+    },
+    {
+      "slug": "flowdesk",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "research_only",
+      "source_url": "https://www.flowdesk.co/",
+      "page_section": "Flowdesk Corporate Portal + Morpho Vault Curator Listings (HTTP 200)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Flowdesk is a regulated digital-asset market maker managing specialized/confidential Morpho vaults (e.g., fAUSDe, fcUSDT) on Ethereum."
+      ],
+      "unresolved_fields": [
+        "Retail permissionless eligibility for confidential/RWA Flowdesk vaults and any standalone token rationale are unconfirmed."
+      ],
+      "assumptions_labeled": [
+        "Research-only active review time (minutes) is a planner assumption; execution spend is strictly $0 while blocked."
+      ],
+      "rank_by_tvl": 77,
+      "name": "Flowdesk",
+      "category": "Risk Curators",
+      "tvl_usd": 28044836
+    },
+    {
+      "slug": "templar-lending",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.templarfi.org/",
+      "page_section": "Templar Protocol Docs & GitHub (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Cross-chain cypher lending protocol (templarfi.org, github.com/templar-protocol) connecting Bitcoin/Stellar assets with NEAR smart contracts."
+      ],
+      "unresolved_fields": [
+        "Verify exact chain-bridge settlement latency and active Stellar/NEAR market caps before depositing."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 79,
+      "name": "Templar Lending",
+      "category": "Lending",
+      "tvl_usd": 27210513
+    },
+    {
+      "slug": "liminal-basis",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://liminal.money/",
+      "page_section": "Liminal Homepage (HTTP 200; docs.liminal.money unreachable)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Liminal automates Hyperliquid spot-perp delta-neutral basis trades via tokenized xTokens (xHYPE, xBTC, xLEND) and limUSD across LayerZero."
+      ],
+      "unresolved_fields": [
+        "Standalone docs subdomain unreachable on 2026-12-01; verify exact redemption cooldown, ADL policy, and live points terms in app."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 80,
+      "name": "Liminal Basis",
+      "category": "Basis Trading",
+      "tvl_usd": 25662087
+    },
+    {
+      "slug": "zoo-finance",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://doc.zoofi.io/",
+      "page_section": "Zoo Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Structured asset protocol (zoofi.io, doc.zoofi.io) tokenizing locked/future-yielding assets via LNT, LVT, and LAR across BNB Chain, Story, Sei, and Berachain.",
+        "No live native Zoo Finance protocol token confirmed (distinct from unrelated meme tokens)."
+      ],
+      "unresolved_fields": [
+        "Exact maturity/redemption lockup varies by specific LNT/LVT pool; verify pool maturity date before entering."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 81,
+      "name": "Zoo Finance",
+      "category": "Yield",
+      "tvl_usd": 24557589
+    },
+    {
+      "slug": "avant-aveth",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.avantprotocol.com/overview/core-tokens",
+      "page_section": "Core Tokens | Avant Protocol Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Tranched delta-neutral ETH yield family on Ethereum: avETH (1:1 base), savETH (Senior tranche), avETHx (Junior first-loss tranche).",
+        "Independent NAV tracking via Pennyworks and Chainlink feeds; multi-chain ecosystem points integrations."
+      ],
+      "unresolved_fields": [
+        "Exact unstaking cooldown duration for savETH/avETHx should be verified on app before sizing."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 83,
+      "name": "Avant avETH",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 23890230
+    },
+    {
+      "slug": "waterline",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://waterline.build/",
+      "page_section": "Waterline Homepage (HTTP 200; vault curation overview)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Waterline (waterline.build) operates as a DeFi credit risk curator managing custom on-chain vaults on Morpho/Euler."
+      ],
+      "unresolved_fields": [
+        "Standalone public vault directory, specific Ethereum vault contract address, and curator fee schedule not published on homepage."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 84,
+      "name": "Waterline",
+      "category": "Risk Curators",
+      "tvl_usd": 22598710
+    },
+    {
+      "slug": "phoenix-perp",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.phoenix.trade/",
+      "page_section": "Getting Started - Phoenix Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Solana on-chain orderbook and perpetuals exchange built by Ellipsis Labs (phoenix.trade, github.com/ellipsis-labs)."
+      ],
+      "unresolved_fields": [
+        "Verify active perp market eligibility, geo-restrictions, and exact maker/taker fee schedule at docs.phoenix.trade."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 86,
+      "name": "Phoenix Perp",
+      "category": "Derivatives",
+      "tvl_usd": 22522562
+    },
+    {
+      "slug": "august-digital",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.upshift.finance/",
+      "page_section": "Upshift Docs (HTTP 200; August Digital curator ecosystem)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "August Digital operates as the institutional risk curator behind Upshift's curated vaults across Monad, Ethereum, and Morpho/Euler."
+      ],
+      "unresolved_fields": [
+        "Same economic family as Upshift; no separate standalone August Digital token confirmed."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 87,
+      "name": "August Digital",
+      "category": "Risk Curators",
+      "tvl_usd": 22373995
+    },
+    {
+      "slug": "adrastea-validator",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.adrastea.fi/",
+      "page_section": "Introduction | Adrastea Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Solana liquid staking (adraSOL) and liquid restaking (lrtsSOL) with smart AVS/validator routing documented at docs.adrastea.fi."
+      ],
+      "unresolved_fields": [
+        "Verify exact unstaking epoch cooldown and AVS slashing activation dates at docs.adrastea.fi."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 88,
+      "name": "Adrastea Validator",
+      "category": "Staking Pool",
+      "tvl_usd": 22106682
+    },
+    {
+      "slug": "gamma-research",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://docs.upshift.finance/",
+      "page_section": "Upshift Docs (HTTP 200; standalone Gamma Research docs not found)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Gamma Research curates Monad yield vaults (e.g., gammaUSDC, earnAUSD) using Upshift/Morpho/Euler infrastructure."
+      ],
+      "unresolved_fields": [
+        "No standalone first-party Gamma Research documentation portal found; verify exact Monad vault contract and cooldown on Upshift/Morpho."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 89,
+      "name": "Gamma Research",
+      "category": "Risk Curators",
+      "tvl_usd": 21709938
+    },
+    {
+      "slug": "risex",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.risechain.com/docs/risex",
+      "page_section": "Introduction | RISEx Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Fully on-chain perpetuals DEX native to RISE Chain at rise.trade, documented at docs.risechain.com/docs/risex."
+      ],
+      "unresolved_fields": [
+        "Verify live RISE Chain bridge finality and active fee/incentive schedule before depositing margin."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 90,
+      "name": "RISEx",
+      "category": "Derivatives",
+      "tvl_usd": 21553525
+    },
+    {
+      "slug": "agua",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://www.steakhouse.financial/",
+      "page_section": "Steakhouse Financial Portal (HTTP 200; Agua Global Carry Vault)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Agua Tropical / Agua Global Carry Vault (AGUAUSDCGC) operates carry vaults on Ethereum and Monad associated with Morpho/Steakhouse legal frameworks."
+      ],
+      "unresolved_fields": [
+        "No standalone first-party Agua user docs verified; verify live retail eligibility, redemption window, and jurisdiction restrictions."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 92,
+      "name": "Agua",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 20194381
+    },
+    {
+      "slug": "nemo-trading",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://nemo.trading/",
+      "page_section": "NEMO Homepage (HTTP 200; thin marketing page)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "NEMO Trading (nemo.trading) curates systematic stablecoin yield vaults (e.g., NEMO USDC Prime) on Ethereum via Morpho/Upshift."
+      ],
+      "unresolved_fields": [
+        "Homepage lacks public technical docs detailing exact vault parameters, cooldowns, and curator fees."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 93,
+      "name": "NEMO Trading",
+      "category": "Risk Curators",
+      "tvl_usd": 20088275
+    },
+    {
+      "slug": "bisonfi",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "research_only",
+      "source_url": "https://solanacompass.com/",
+      "page_section": "On-chain Prop AMM Program BiSoNH... (no official site/docs)",
+      "source_tier": "secondary_tracker_only",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "BisonFi is a proprietary dark AMM on Solana (program BiSoNHVpsVZW2F7rx2eQ59yQwKxzU5NvBcmKshCSUypi) with NO official website, NO frontend UI, and NO public liquidity pools.",
+        "It only routes private institutional capital behind the scenes via Jupiter aggregator."
+      ],
+      "unresolved_fields": [
+        "No public retail LP or direct user deposit mechanism exists."
+      ],
+      "assumptions_labeled": [
+        "Research-only active review time (minutes) is a planner assumption; execution spend is strictly $0 while blocked."
+      ],
+      "rank_by_tvl": 94,
+      "name": "BisonFi",
+      "category": "Dexs",
+      "tvl_usd": 20001683
+    },
+    {
+      "slug": "fira",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "research_only",
+      "source_url": "https://docs.usual.money/usual-products/yield-products/usd-products/bond-usd0/usual-zero-rate-fira.md",
+      "page_section": "Usual Zero Rate (Fira) Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Fira is a fixed-rate maturity credit protocol on Ethereum owned by Usual DAO (UZR market: bUSD0 collateral to borrow USD0 at 0% base / 0.10% fee, June 11 2028 maturity).",
+        "Parent Usual DAO already has an actively trading governance token ($USUAL)."
+      ],
+      "unresolved_fields": [
+        "No independent FIRA token announced separate from Usual DAO's live $USUAL token."
+      ],
+      "assumptions_labeled": [
+        "Research-only active review time (minutes) is a planner assumption; execution spend is strictly $0 while blocked."
+      ],
+      "rank_by_tvl": 95,
+      "name": "Fira",
+      "category": "Lending",
+      "tvl_usd": 19999009
+    },
+    {
+      "slug": "native-credit-pool",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://native.org/",
+      "page_section": "Native Homepage (HTTP 200; docs.native.org unreachable)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Native (native.org, app.native.org) operates loan-based LP credit pools supporting cross-chain settlement on Ethereum, Base, BNB, and Morph."
+      ],
+      "unresolved_fields": [
+        "Standalone docs subdomain unreachable on 2026-12-01; verify live borrower credit-line risk, utilization cap, and withdrawal terms at app.native.org."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 96,
+      "name": "Native Credit Pool",
+      "category": "Lending",
+      "tvl_usd": 19086720
+    },
+    {
+      "slug": "felix-cdp",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://usefelix.gitbook.io/docs",
+      "page_section": "Welcome to Felix | Felix Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "HyperEVM overcollateralized CDP minting feUSD against HYPE/ETH/BTC/SOL plus feUSD Stability Pool and Morpho-powered Vanilla lending markets.",
+        "Weekly protocol points active for CDP, Stability Pool, and lending interactions."
+      ],
+      "unresolved_fields": [
+        "Verify live minimum collateral ratio (MCR) and redemption interest-rate queue before minting feUSD."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 97,
+      "name": "Felix CDP",
+      "category": "CDP",
+      "tvl_usd": 18895180
+    },
+    {
+      "slug": "defindex",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.defindex.io/",
+      "page_section": "Welcome - DeFindex Docs & GitHub (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Stellar Soroban yield aggregator and vault framework built by PaltaLabs (defindex.io, github.com/defindex-io/stellar-contracts)."
+      ],
+      "unresolved_fields": [
+        "Verify live audited Soroban vault strategies and manager fees at docs.defindex.io before sizing."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 98,
+      "name": "DeFindex",
+      "category": "Yield Aggregator",
+      "tvl_usd": 18508985
+    },
+    {
+      "slug": "ultrayield-vaults",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://ultrayield.app/",
+      "page_section": "UltraYield App Portal (HTTP 200; Edge Capital)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "UltraYield Vaults (Edge Capital) offer market-neutral CEX/DEX funding-arb vaults (UltraYield ETH, USD, BTC) on Ethereum."
+      ],
+      "unresolved_fields": [
+        "Off-chain CEX custody/counterparty terms, KYC/geo gates, and exact redemption settlement windows are not published in open technical docs."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 99,
+      "name": "UltraYield Vaults",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 18404824
+    },
+    {
+      "slug": "rocksolid-network",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://app.rocksolid.network/",
+      "page_section": "RockSolid Vaults App (HTTP 200; rETH vault 0x936f...)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "RockSolid Network operates an automated Ethereum rETH yield vault at app.rocksolid.network/vaults/0x936facdf10c8c36294e7b9d28345255539d81bc7."
+      ],
+      "unresolved_fields": [
+        "Standalone public documentation covering withdrawal queue duration, strategy whitelist, fees, and audits not verified."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 100,
+      "name": "RockSolid Network",
+      "category": "Yield",
+      "tvl_usd": 18161180
+    },
+    {
+      "slug": "katana-pre-launch",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "research_only",
+      "source_url": "https://docs.katana.network/",
+      "page_section": "Overview - Katana Docs + $KAT Launch Check (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Katana Network (Chain ID 747474) pre-deposit campaign (Krates / pre-launch) is CLOSED.",
+        "The native $KAT token launched and became transferable in March 2026 (vKAT Armory live)."
+      ],
+      "unresolved_fields": [
+        "Confirm on app.katana.network whether any legacy pre-deposit funds still need withdrawal/migration."
+      ],
+      "assumptions_labeled": [
+        "Research-only active review time (minutes) is a planner assumption; execution spend is strictly $0 while blocked."
+      ],
+      "rank_by_tvl": 101,
+      "name": "Katana Pre-Launch",
+      "category": "Farm",
+      "tvl_usd": 17633413
+    },
+    {
+      "slug": "communityv3",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "research_only",
+      "source_url": "https://communityv3.org/",
+      "page_section": "Community V3 Official Page (HTTP 200)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Unmodified Uniswap v3 fork on Ethereum (factory 0x00a38533c68327aBE0Cc265436e036066E2D6B38) with burned admin key (zero address) and 0% protocol fee switch.",
+        "100% of swap fees go to LPs with no governance, no upgrade path, and no token mechanism."
+      ],
+      "unresolved_fields": [
+        "No governance or protocol-token launch path exists by design."
+      ],
+      "assumptions_labeled": [
+        "Research-only active review time (minutes) is a planner assumption; execution spend is strictly $0 while blocked."
+      ],
+      "rank_by_tvl": 103,
+      "name": "CommunityV3",
+      "category": "Dexs",
+      "tvl_usd": 17407286
+    },
+    {
+      "slug": "tempo-stablecoin-dex",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://tempo.com/developers",
+      "page_section": "Tempo Docs: Stablecoin Payments & Enshrined DEX (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Payments-first EVM L1 incubated by Stripe and Paradigm featuring an enshrined precompiled TIP-20 Stablecoin DEX with price-time orderbook and flip orders."
+      ],
+      "unresolved_fields": [
+        "Verify live mainnet/public wallet onboarding and whether any protocol token is planned (payments L1 uses stablecoin fee mechanics)."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 105,
+      "name": "Tempo Stablecoin Dex",
+      "category": "Dexs",
+      "tvl_usd": 17043713
+    },
+    {
+      "slug": "exponent-strategy-vaults",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.exponent.finance/",
+      "page_section": "Exponent Documentation - Strategy Vaults (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Managed Solana vault layer built by Exponent Finance deploying automated PT/YT interest-rate strategies across Kamino/Loopscale."
+      ],
+      "unresolved_fields": [
+        "Same Exponent Finance economic family as #60 Exponent Yield Exchange and #120 Exponent Risk Tranching; verify individual vault lockup."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 106,
+      "name": "Exponent Strategy Vaults",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 16952539
+    },
+    {
+      "slug": "hakutora",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.morpho.org/get-started/",
+      "page_section": "Morpho Docs + Hakutora Morpho Vault Listings (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Hakutora curates ERC-4626 Morpho Vaults on Ethereum (Hakutora USDC, USDT, WBTC) allocating to wstETH/cbBTC/WBTC collateral markets (~15% performance fee)."
+      ],
+      "unresolved_fields": [
+        "No standalone Hakutora docs site verified; curator operates on fee revenue with unconfirmed token plans."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 107,
+      "name": "Hakutora",
+      "category": "Risk Curators",
+      "tvl_usd": 16194180
+    },
+    {
+      "slug": "9summits",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.euler.finance/",
+      "page_section": "Euler Docs + Morpho Curator Ecosystem (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "9Summits curates ERC-4626 lending vaults across Euler V2 and Morpho on Base, Avalanche, Ethereum, and Unichain."
+      ],
+      "unresolved_fields": [
+        "No standalone 9Summits docs portal found; verify exact vault fee and collateral list on Euler/Morpho UI."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 108,
+      "name": "9Summits",
+      "category": "Risk Curators",
+      "tvl_usd": 16040161
+    },
+    {
+      "slug": "nuva",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "research_only",
+      "source_url": "https://nuva.finance/",
+      "page_section": "NUVA Marketplace Portal (HTTP 200; institutional RWAs)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "NUVA (co-created by Animoca Brands and Nuva Labs) is a curated institutional RWA marketplace wrapping SEC-registered Figure YLDS (nvYLDS/nvPRIME) across Provenance and Ethereum."
+      ],
+      "unresolved_fields": [
+        "Institutional/accredited KYC onboarding requirements for nvYLDS/nvPRIME and independent token eligibility are restricted."
+      ],
+      "assumptions_labeled": [
+        "Research-only active review time (minutes) is a planner assumption; execution spend is strictly $0 while blocked."
+      ],
+      "rank_by_tvl": 109,
+      "name": "NUVA",
+      "category": "Yield",
+      "tvl_usd": 15864571
+    },
+    {
+      "slug": "agni-finance",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://agni.finance/",
+      "page_section": "Agni Finance App & GitBook Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Live Mantle Network concentrated-liquidity DEX (WMNT, WETH, mETH, USDC pools) with GitBook documentation.",
+        "Planned $AGNI ve(3,3) token has NOT launched yet (verified distinct from unrelated legacy tokens on other chains)."
+      ],
+      "unresolved_fields": [
+        "Verify active Mantle MNT/partner pool incentives on agni.finance before providing concentrated liquidity."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 110,
+      "name": "Agni Finance",
+      "category": "Dexs",
+      "tvl_usd": 15126696
+    },
+    {
+      "slug": "strata-markets",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.strata.markets/",
+      "page_section": "Welcome to Strata | Strata Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Perpetual risk-tranching protocol splitting Ethena USDe/sUSDe yield into Senior (srUSDe) and Junior (jrUSDe) tranches via Dynamic Yield Split.",
+        "Active Strata Points program stacking alongside Ethena/partner points."
+      ],
+      "unresolved_fields": [
+        "Verify live srUSDe/jrUSDe redemption cooldown and current Season epoch multipliers at strata.markets."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 111,
+      "name": "Strata Markets",
+      "category": "Yield",
+      "tvl_usd": 14899908
+    },
+    {
+      "slug": "syntetika",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://defillama.com/protocol/syntetika",
+      "page_section": "Secondary Tracker Only (syntetika.fi DNS failed 2026-12-01)",
+      "source_tier": "secondary_tracker_only",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Tracked on DefiLlama/Ember as a Base risk curator/tokenized BTC basis strategy partner with Hilbert Group."
+      ],
+      "unresolved_fields": [
+        "syntetika.fi failed DNS resolution on 2026-12-01; official domain, live Base vault contract, and redemption rules require primary confirmation."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 112,
+      "name": "Syntetika",
+      "category": "Risk Curators",
+      "tvl_usd": 14612979
+    },
+    {
+      "slug": "3jane-lending",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.3jane.xyz/",
+      "page_section": "Manifesto | 3Jane Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Ethereum peer-to-pool uncollateralized credit market: USD3 Senior tranche and sUSD3 First-Loss Junior tranche funding Crypto Credit Lines & U.S. Fintech Credit Conduits.",
+        "Distributes weekly locked JANE token emissions to liquidity suppliers until planned final mint."
+      ],
+      "unresolved_fields": [
+        "Verify live pool utilization, borrower default rate, and locked JANE unlock schedule at docs.3jane.xyz."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 115,
+      "name": "3Jane Lending",
+      "category": "Uncollateralized Lending",
+      "tvl_usd": 14030807
+    },
+    {
+      "slug": "t3tris-finance",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.t3tris.finance/",
+      "page_section": "Finance Block by Block | T3tris Docs & GitHub (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Zero-fee permissionless async ERC-4626/ERC-7540 vault infrastructure on Arbitrum One and Robinhood Chain (github.com/t3tris-finance/v0-contracts)."
+      ],
+      "unresolved_fields": [
+        "Exact asynchronous settlement window depends on the individual curator vault chosen."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 117,
+      "name": "T3tris Finance",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 13863510
+    },
+    {
+      "slug": "steer-protocol",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.steer.finance/",
+      "page_section": "Steer Protocol Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Automated concentrated-liquidity Smart Pools across Base, BNB Chain, Arbitrum, and 30+ chains supporting Uniswap/Aerodrome/Camelot.",
+        "No native token launched; uses points programs and strategy-creator fee sharing."
+      ],
+      "unresolved_fields": [
+        "Verify active points-eligible Smart Pools and specific rebalancing strategy fee at steer.finance."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 118,
+      "name": "Steer Protocol",
+      "category": "Liquidity Manager",
+      "tvl_usd": 13740727
+    },
+    {
+      "slug": "syntropia",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.syntropia.ai/",
+      "page_section": "What is Syntropia? | Syntropia Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Ethereum delta-neutral yield strategy vaults tokenized via Lagoon Finance infrastructure, documented at docs.syntropia.ai."
+      ],
+      "unresolved_fields": [
+        "Verify Lagoon vault settlement epoch length and exact performance fee at docs.syntropia.ai before sizing."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 119,
+      "name": "Syntropia",
+      "category": "Yield Aggregator",
+      "tvl_usd": 13588961
+    },
+    {
+      "slug": "exponent-risk-tranching",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.exponent.finance/",
+      "page_section": "Exponent Documentation - V2 Risk Tranching (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Exponent V2 Risk Tranching on Solana splits variable/RWA yield into Senior (protected) and Junior (first-loss amplified) tranches."
+      ],
+      "unresolved_fields": [
+        "Shares Exponent Finance family with #60/#106; verify exact tranche maturity and RWA collateral before depositing."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 120,
+      "name": "Exponent Risk Tranching",
+      "category": "Yield",
+      "tvl_usd": 13424399
+    },
+    {
+      "slug": "growihf",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://growi.fi/",
+      "page_section": "Growi Finance Homepage (HTTP 200; no public docs linked)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Growi Finance (growi.fi) positions itself as an allocation layer for digital-asset yield vaults on Hyperliquid L1 and Hibachi."
+      ],
+      "unresolved_fields": [
+        "Public technical documentation detailing strategy mechanics, withdrawal lockup, audits, and fee structure not verified."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 121,
+      "name": "GrowiHF",
+      "category": "Yield",
+      "tvl_usd": 12818453
+    },
+    {
+      "slug": "strato-cdp",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://blockapps.net/",
+      "page_section": "BlockApps STRATO Portal (HTTP 200; legacy docs old-docs.strato.nexus)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "BlockApps STRATO L1 offers RWA CDPs minting USDST (flat ~$0.01 tx fee) against tokenized precious metals (GOLDST/SILVST) or bridged assets."
+      ],
+      "unresolved_fields": [
+        "Current public STRATO CDP liquidation ratios, bridge on/off-ramp availability, and KYC requirements for tokenized metals not confirmed in up-to-date docs."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 123,
+      "name": "STRATO CDP",
+      "category": "CDP",
+      "tvl_usd": 12637917
+    },
+    {
+      "slug": "fstswap",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "research_only",
+      "source_url": "https://fstswap.com/",
+      "page_section": "FstSwap Platform (HTTP 200; native FIST token live)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "FstSwap is a BNB Chain AMM DEX whose native governance/utility token FIST (Fistbump) already exists and trades."
+      ],
+      "unresolved_fields": [
+        "Verify why snapshot lacked gecko_id/symbol; FIST already trades so pre-token thesis does not apply."
+      ],
+      "assumptions_labeled": [
+        "Research-only active review time (minutes) is a planner assumption; execution spend is strictly $0 while blocked."
+      ],
+      "rank_by_tvl": 125,
+      "name": "FstSwap",
+      "category": "Dexs",
+      "tvl_usd": 11751516
+    },
+    {
+      "slug": "tessera-v",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "research_only",
+      "source_url": "https://www.helius.dev/",
+      "page_section": "Solana Prop AMM Analysis \u2014 Wintermute Tessera V (no official site/docs)",
+      "source_tier": "secondary_tracker_only",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Tessera V is a proprietary single-operator dark AMM on Solana operated by Wintermute with private capital.",
+        "No official public website, no frontend UI, and no retail liquidity pools exist; routes strictly behind Jupiter."
+      ],
+      "unresolved_fields": [
+        "No retail deposit or user farming interface exists."
+      ],
+      "assumptions_labeled": [
+        "Research-only active review time (minutes) is a planner assumption; execution spend is strictly $0 while blocked."
+      ],
+      "rank_by_tvl": 126,
+      "name": "Tessera V",
+      "category": "Dexs",
+      "tvl_usd": 11128196
+    },
+    {
+      "slug": "qearn",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "research_only",
+      "source_url": "https://www.qearn.org/",
+      "page_section": "Qubic Qearn Official Staking Portal (HTTP 200)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Qearn is the official smart-contract locking/staking module of the Qubic network ($QUBIC already trades live).",
+        "Max lock is 52 weeks (min 10M QUBIC); early unlocking incurs severe reward penalties AND permanent token burns (up to 45% burn)."
+      ],
+      "unresolved_fields": [
+        "No separate Qearn governance token exists beyond Qubic's already-trading native $QUBIC token."
+      ],
+      "assumptions_labeled": [
+        "Research-only active review time (minutes) is a planner assumption; execution spend is strictly $0 while blocked."
+      ],
+      "rank_by_tvl": 127,
+      "name": "Qearn",
+      "category": "Staking Pool",
+      "tvl_usd": 10991952
+    },
+    {
+      "slug": "yieldfi",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.yield.fi/",
+      "page_section": "FAQs | YieldFi Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Liquid Yield-Bearing Tokens (yUSD, yETH, yBTC) across Ethereum, Base, Arbitrum, and Plume via v2.yield.fi / docs.yield.fi.",
+        "Active YieldCrumbs / YieldFi Points for minting/holding yUSD/vyUSD and Pendle/Spectra/Royco integrations."
+      ],
+      "unresolved_fields": [
+        "Verify live yUSD direct redemption cooldown vs secondary Base DEX liquidity before sizing."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 128,
+      "name": "YieldFi",
+      "category": "Yield Aggregator",
+      "tvl_usd": 10760030
+    },
+    {
+      "slug": "snuggle",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://www.snuggle.fi/",
+      "page_section": "Snuggle Homepage (HTTP 200; automated LP manager)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Snuggle (snuggle.fi) is an automated concentrated-liquidity manager active on Base, Arbitrum, and Robinhood Chain."
+      ],
+      "unresolved_fields": [
+        "Dedicated technical documentation detailing audit status, performance fee, and rebalance slippage not directly verified."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 129,
+      "name": "Snuggle",
+      "category": "Liquidity Manager",
+      "tvl_usd": 10681820
+    },
+    {
+      "slug": "sharpbyte-capital",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://defillama.com/protocol/sharpbyte-capital",
+      "page_section": "Secondary Tracker Only (no verified first-party site/docs)",
+      "source_tier": "secondary_tracker_only",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Tracked on DefiLlama and DIA as a mid-tier risk curator managing ~$10.6M TVL across Monad, Ethereum, and Fluent."
+      ],
+      "unresolved_fields": [
+        "No verified first-party website, official docs URL, team identity, or public vault address confirmed on 2026-12-01."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 131,
+      "name": "SharpByte Capital",
+      "category": "Risk Curators",
+      "tvl_usd": 10649873
+    },
+    {
+      "slug": "tau-labs",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://www.628labs.xyz/",
+      "page_section": "TAU Labs / 628 Labs Portal (HTTP 200; service overview)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "TAU Labs (628labs.xyz) is a quantitative mechanism-design and vault-curation lab active across Ethereum, Base, Flow, and IPOR Fusion."
+      ],
+      "unresolved_fields": [
+        "Public site describes consulting/curation services without listing exact public vault contracts, fee schedules, or withdrawal rules."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 132,
+      "name": "TAU Labs",
+      "category": "Risk Curators",
+      "tvl_usd": 10548591
+    },
+    {
+      "slug": "set-protocol",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "research_only",
+      "source_url": "https://medium.com/setprotocol",
+      "page_section": "Set Labs Official Sunset Announcement (2023 Deprecation)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Set Protocol V1/V2 and TokenSets were officially deprecated and sunsetted by Set Labs in 2023.",
+        "Owner/admin keys were burned to 0x000...000, centralized website sunsetted, and only IPFS/contract redemption remains."
+      ],
+      "unresolved_fields": [
+        "No active team, no development, and no future protocol token."
+      ],
+      "assumptions_labeled": [
+        "Research-only active review time (minutes) is a planner assumption; execution spend is strictly $0 while blocked."
+      ],
+      "rank_by_tvl": 133,
+      "name": "Set Protocol",
+      "category": "Indexes",
+      "tvl_usd": 10110428
+    },
+    {
+      "slug": "superearn",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://superearn.io/",
+      "page_section": "SuperEarn Homepage (HTTP 200; Kaia/Klaytn yield)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "SuperEarn (superearn.io, app.superearn.com) is a stablecoin yield orchestration protocol on Kaia (formerly Klaytn)."
+      ],
+      "unresolved_fields": [
+        "Underlying strategy docs, smart-contract audits, and withdrawal cooldowns were behind the app/GitBook redirect and need direct verification."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 135,
+      "name": "SuperEarn",
+      "category": "Yield",
+      "tvl_usd": 9764948
+    },
+    {
+      "slug": "bima-cdp",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://www.bima.money/",
+      "page_section": "Bima Homepage (HTTP 200; docs.bima.money unreachable)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Bima Labs (bima.money) issues USBD stablecoin via CDPs backed by Bitcoin LSTs/LRTs across Ethereum, Hemi, Bitcoin, Core, and BNB."
+      ],
+      "unresolved_fields": [
+        "Standalone docs.bima.money unreachable on 2026-12-01; verify live USBD minting MCR, redemption fees, and active points terms in app."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 136,
+      "name": "BIMA CDP",
+      "category": "CDP",
+      "tvl_usd": 9657334
+    },
+    {
+      "slug": "abstract",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "research_only",
+      "source_url": "https://abs.xyz/",
+      "page_section": "Abstract Official Site + Shutdown Notice (Dec 15, 2026)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Igloo Inc. announced the permanent wind-down and shutdown of the Abstract L2 chain on December 15, 2026.",
+        "The Abstract XP & badge program has officially ENDED with NO token or airdrop; users must bridge assets OUT before December 15, 2026."
+      ],
+      "unresolved_fields": [
+        "None \u2014 chain shutdown date (Dec 15, 2026) and zero-airdrop notice are final."
+      ],
+      "assumptions_labeled": [
+        "Research-only active review time (minutes) is a planner assumption; execution spend is strictly $0 while blocked."
+      ],
+      "rank_by_tvl": 137,
+      "name": "Abstract",
+      "category": "Chain",
+      "tvl_usd": 9383801
+    },
+    {
+      "slug": "vena-finance",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://docs.vena.finance/",
+      "page_section": "Vena Finance GitBook Shell (HTTP 200; SPA render)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Vena Finance (app.vena.finance) is a reputation-based credit and lending protocol on the Fluent network."
+      ],
+      "unresolved_fields": [
+        "GitBook SPA returned shell without crawlable reserve parameters; verify Fluent mainnet collateral factors, audits, and liquidity in-app."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 138,
+      "name": "Vena Finance",
+      "category": "Lending",
+      "tvl_usd": 9223143
+    },
+    {
+      "slug": "manifest-trade",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://github.com/Bonasa-Tech/manifest",
+      "page_section": "Bonasa-Tech/manifest Open-Source Repo (HTTP 200)",
+      "source_tier": "first_party_repo",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "3rd-gen Solana spot CLOB (manifest.trade) with 0.00% maker/taker trading fees as a public good, plus Destiny Vaults CLOB-native AMM."
+      ],
+      "unresolved_fields": [
+        "Public-good 0%-fee architecture makes standalone governance token launch uncertain; verify Destiny Vault inventory risk."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 139,
+      "name": "Manifest Trade",
+      "category": "Dexs",
+      "tvl_usd": 9084105
+    },
+    {
+      "slug": "bend",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "research_only",
+      "source_url": "https://docs.berachain.com/",
+      "page_section": "Introduction - Berachain Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "BEND (bend.berachain.com) is Berachain's native enshrined lending protocol integrated with live Berachain ecosystem tokens ($BERA, $HONEY, $BGT/$sWBERA)."
+      ],
+      "unresolved_fields": [
+        "No separate standalone BEND token exists outside Berachain's already-live $BERA/$HONEY ecosystem."
+      ],
+      "assumptions_labeled": [
+        "Research-only active review time (minutes) is a planner assumption; execution spend is strictly $0 while blocked."
+      ],
+      "rank_by_tvl": 140,
+      "name": "BEND",
+      "category": "Lending",
+      "tvl_usd": 9018862
+    },
+    {
+      "slug": "byreal",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://www.byreal.io/",
+      "page_section": "Byreal Platform Shell (HTTP 200; SPA render)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Byreal (byreal.io) is a Bybit-incubated Solana DEX combining CLMM + RFQ execution, Real Farmer copy-LP tooling, and RWA/perp integrations."
+      ],
+      "unresolved_fields": [
+        "Direct docs markdown behind SPA shell; verify live LP fee split (reported ~80% LP / 20% treasury), geo-restrictions, and token/points status in-app."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 143,
+      "name": "Byreal",
+      "category": "Dexs",
+      "tvl_usd": 8878040
+    },
+    {
+      "slug": "antarctic",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://www.antarctic.exchange/",
+      "page_section": "Antarctic Homepage (HTTP 200; docs subdomain unreachable)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Antarctic Exchange (antarctic.exchange) advertises a 0-gas Arbitrum perpetual futures DEX with self-custody."
+      ],
+      "unresolved_fields": [
+        "docs.antarctic.exchange unreachable on 2026-12-01; verify audited margin contracts, liquidation engine, withdrawal latency, and fee table before funding."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 144,
+      "name": "Antarctic",
+      "category": "Derivatives",
+      "tvl_usd": 8365056
+    },
+    {
+      "slug": "mev-capital",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.morpho.org/get-started/",
+      "page_section": "Morpho Docs + MEV Capital Portal (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "MEV Capital (mevcapital.com) curates public Morpho and Euler vaults (WETH, USDC, USD0/USDT) across Base, Ethereum, HyperEVM, and Arbitrum."
+      ],
+      "unresolved_fields": [
+        "Institutional asset manager operating on curation fees; no standalone curator token announced."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 145,
+      "name": "MEV Capital",
+      "category": "Risk Curators",
+      "tvl_usd": 8320641
+    },
+    {
+      "slug": "valantis-sthype-restaking",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.valantis.xyz/",
+      "page_section": "What is Valantis? | Valantis Documentation (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Valantis (app.valantis.xyz, docs.valantis.xyz) operates stHYPE staking/restaking modules on Hyperliquid HyperEVM."
+      ],
+      "unresolved_fields": [
+        "Verify live HYPE unstaking queue duration and any active Valantis points multiplier at app.valantis.xyz."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 146,
+      "name": "Valantis stHYPE Restaking",
+      "category": "Restaking",
+      "tvl_usd": 8193911
+    },
+    {
+      "slug": "pangolins",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://pangolins.io/",
+      "page_section": "Pangolins Portal + Morpho Vaults v1.1 Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Pangolins (pangolins.io) is a non-custodial risk curator managing Morpho Vaults v1.1 on Base and BNB Chain (USDC, cbBTC, WETH)."
+      ],
+      "unresolved_fields": [
+        "Verify individual Base vault performance fee and collateral caps on app.morpho.org before sizing."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 147,
+      "name": "Pangolins",
+      "category": "Risk Curators",
+      "tvl_usd": 8184353
+    },
+    {
+      "slug": "icarus-cl",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://portal.risechain.com/",
+      "page_section": "RISE Ecosystem Portal (no direct Icarus CL docs domain verified)",
+      "source_tier": "secondary_tracker_only",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Icarus Finance (Icarus CL) is a concentrated-liquidity ve(3,3) DEX on RISE Chain tracked on DefiLlama and RISE ecosystem directories."
+      ],
+      "unresolved_fields": [
+        "No verified standalone first-party documentation domain confirmed on 2026-12-01; verify official app URL and audited router via portal.risechain.com."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 148,
+      "name": "Icarus CL",
+      "category": "Dexs",
+      "tvl_usd": 8023861
+    },
+    {
+      "slug": "subfrost",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.subfrost.io/start-here/what-is-subfrost",
+      "page_section": "What is SUBFROST | SUBFROST Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Bitcoin L1 signing/DeFi network tied to the Alkanes metaprotocol (docs.subfrost.io, github.com/subfrost) enabling atomic wrapping of BTC into frBTC and L1 AMM swaps."
+      ],
+      "unresolved_fields": [
+        "Verify live signing-quorum decentralization and Bitcoin L1 UTXO fee conditions before wrapping BTC."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 149,
+      "name": "SUBFROST",
+      "category": "Decentralized BTC",
+      "tvl_usd": 7781298
+    },
+    {
+      "slug": "block-analitica",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://blockanalitica.com/",
+      "page_section": "Block Analitica Portal + Morpho Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Block Analitica is an established DeFi risk-intelligence firm curating Morpho vaults across Base, Ethereum, Arbitrum, and Sonic."
+      ],
+      "unresolved_fields": [
+        "Risk advisory/curation firm with no announced token; verify specific Base Morpho vault parameters before depositing."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 150,
+      "name": "Block Analitica",
+      "category": "Risk Curators",
+      "tvl_usd": 7739360
+    },
+    {
+      "slug": "bulk",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.bulk.trade/",
+      "page_section": "Introduction - Bulk labs Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "High-performance Solana perpetual futures DEX documented at docs.bulk.trade and trading at bulk.trade."
+      ],
+      "unresolved_fields": [
+        "Verify live geo-restrictions, maker/taker fee tiers, and any active points/volume campaign at bulk.trade."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 151,
+      "name": "BULK",
+      "category": "Derivatives",
+      "tvl_usd": 7473241
+    },
+    {
+      "slug": "katana-dex",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "research_only",
+      "source_url": "https://docs.roninchain.com/",
+      "page_section": "Home | Ronin Docs \u2014 Katana DEX & RON Token (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Katana DEX (app.roninchain.com/swap) is Sky Mavis's official native DEX on the Ronin blockchain.",
+        "The Ronin ecosystem governance/gas/farming token ($RON) already trades widely (no separate unlaunched Katana DEX token)."
+      ],
+      "unresolved_fields": [
+        "None \u2014 native $RON token is already live."
+      ],
+      "assumptions_labeled": [
+        "Research-only active review time (minutes) is a planner assumption; execution spend is strictly $0 while blocked."
+      ],
+      "rank_by_tvl": 152,
+      "name": "Katana DEX",
+      "category": "Dexs",
+      "tvl_usd": 7469630
+    },
+    {
+      "slug": "anthias-labs",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://anthias.xyz/",
+      "page_section": "Anthias Labs + Morpho/Moonwell Vault Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Anthias Labs curates Morpho and Euler vaults on Base (including Moonwell Flagship ETH/EURC and Frontier cbBTC vaults)."
+      ],
+      "unresolved_fields": [
+        "Risk advisory/curation firm with unconfirmed token plans; verify specific Base vault fee on app.morpho.org."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 153,
+      "name": "Anthias Labs",
+      "category": "Risk Curators",
+      "tvl_usd": 7340723
+    },
+    {
+      "slug": "monolith-market",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.monolith.market/",
+      "page_section": "Introduction - Monolith Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Ethereum stablecoin-as-a-service / CDP infrastructure documented at docs.monolith.market (powering deployments like swanUSD)."
+      ],
+      "unresolved_fields": [
+        "Verify exact live CDP collateral whitelist, MCR, and redemption fee at monolith.market before minting."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 156,
+      "name": "Monolith Market",
+      "category": "CDP",
+      "tvl_usd": 7156099
+    },
+    {
+      "slug": "fluxion-network",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://app.fluxion.network/",
+      "page_section": "Fluxion GitBook 404 on 2026-12-01 (verify live app)",
+      "source_tier": "secondary_tracker_only",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Fluxion Network is a Mantle DEX referenced at app.fluxion.network."
+      ],
+      "unresolved_fields": [
+        "fluxionnetwork.gitbook.io returned HTTP 404 on 2026-12-01; fee tiers, contract audits, and active incentive status are unverified."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 157,
+      "name": "Fluxion Network",
+      "category": "Dexs",
+      "tvl_usd": 7128833
+    },
+    {
+      "slug": "hertzflow",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.hertzflow.xyz/",
+      "page_section": "HertzFlow Documentation (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "BNB Chain self-custodial oracle-driven RFQ & perpetual DEX supporting crypto/FX/commodities/equities using USDT collateral plus HzLP liquidity vaults."
+      ],
+      "unresolved_fields": [
+        "Verify HzLP trader-PnL counterparty drawdown cap and withdrawal cooldown at docs.hertzflow.xyz."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 159,
+      "name": "HertzFlow",
+      "category": "Derivatives",
+      "tvl_usd": 6937718
+    },
+    {
+      "slug": "turboflow-perps",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://tf.xyz/",
+      "page_section": "TurboFlow Homepage (HTTP 200; GitBook linked in app)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "TurboFlow (tf.xyz) offers profit-sharing perpetuals (0% open fee, fee share on winning trades) and short-cycle event contracts on BNB Chain and Solana."
+      ],
+      "unresolved_fields": [
+        "Exact profit-share percentage, Chainlink settlement latency, margin liquidation buffer, and audit links require direct GitBook verification."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 160,
+      "name": "TurboFlow Perps",
+      "category": "Derivatives",
+      "tvl_usd": 6664850
+    },
+    {
+      "slug": "aftermath-aflp",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.aftermath.finance/perpetuals/aflp-vault.md",
+      "page_section": "Aftermath Perpetuals afLP Vault Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Community-owned counterparty market-making vault (afLP) for Aftermath Finance's fully on-chain perpetual futures orderbook on Sui.",
+        "Vault earns trading fees + liquidation income while sharing net trader PnL."
+      ],
+      "unresolved_fields": [
+        "Verify live afLP withdrawal cooldown/fee and current trader OI imbalance at aftermath.finance."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 161,
+      "name": "Aftermath afLP",
+      "category": "Yield",
+      "tvl_usd": 6451190
+    },
+    {
+      "slug": "stablehodl",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.stablehodl.com/",
+      "page_section": "About StableHodl | StableHodl Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Stablecoin yield platform powered by HeLa Network (docs.stablehodl.com) using basis/funding arbitrage across Polygon, Ethereum, and BNB, rewarding HLUSD with flexible staking."
+      ],
+      "unresolved_fields": [
+        "Verify live off-chain CEX custody disclosures, HLUSD liquidity depth, and audit links at docs.stablehodl.com."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 162,
+      "name": "StableHodl",
+      "category": "Yield",
+      "tvl_usd": 6358544
+    },
+    {
+      "slug": "temple",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "research_only",
+      "source_url": "https://help.templedigitalgroup.com/en/",
+      "page_section": "Home | Temple Digital Group Help Center (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Temple (Temple Digital Group, templedigitalgroup.com) is an institutional trading platform and DEX built on the Canton Network."
+      ],
+      "unresolved_fields": [
+        "Canton Network and Temple Digital Group require institutional onboarding/KYC; not open to anonymous retail wallets."
+      ],
+      "assumptions_labeled": [
+        "Research-only active review time (minutes) is a planner assumption; execution spend is strictly $0 while blocked."
+      ],
+      "rank_by_tvl": 163,
+      "name": "Temple",
+      "category": "Dexs",
+      "tvl_usd": 6296885
+    },
+    {
+      "slug": "granite",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.granite.world/",
+      "page_section": "Welcome | Granite Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Autonomous Bitcoin liquidity protocol on Stacks (granite.world): isolated sBTC collateral (never rehypothecated), USDC/USDCx borrowing, and progressive soft liquidations."
+      ],
+      "unresolved_fields": [
+        "Verify live Stacks LP pool caps, sBTC peg status, and active Granite points/LP incentives at app.granite.world."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 164,
+      "name": "Granite",
+      "category": "Lending",
+      "tvl_usd": 6183687
+    },
+    {
+      "slug": "swan-dao",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://www.swanusd.com/",
+      "page_section": "Swan Homepage + Monolith Docs (HTTP 200)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Swan DAO (swanusd.com) governs the swanUSD CDP stablecoin on Ethereum built atop Monolith Market infrastructure."
+      ],
+      "unresolved_fields": [
+        "Specific swanUSD collateral ratios, secondary peg liquidity depth, and DAO governance token plans require direct verification."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 165,
+      "name": "Swan DAO",
+      "category": "CDP",
+      "tvl_usd": 6142072
+    },
+    {
+      "slug": "btcfi-cdp",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "research_only",
+      "source_url": "https://docs.bifrostnetwork.com/eng.btcfi.one",
+      "page_section": "About BTCFi | Bifrost Network Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "BTCFi is Bifrost Network's native cross-chain Bitcoin CDP minting BtcUSD against BTC collateral.",
+        "Parent Bifrost Network already has a live utility/governance token ($BFC) powering gas and DPoS staking."
+      ],
+      "unresolved_fields": [
+        "No separate independent BTCFi token confirmed outside Bifrost Network's live $BFC."
+      ],
+      "assumptions_labeled": [
+        "Research-only active review time (minutes) is a planner assumption; execution spend is strictly $0 while blocked."
+      ],
+      "rank_by_tvl": 166,
+      "name": "BTCFi CDP",
+      "category": "CDP",
+      "tvl_usd": 6039993
+    },
+    {
+      "slug": "mezzanine",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://mezz.finance/",
+      "page_section": "Mezzanine Homepage (HTTP 200; docs.mezz.finance unreachable)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Mezzanine (mezz.finance, app.mezz.finance) structures DeFi vaults into Senior, Mezzanine, and Junior risk tranches on Ethereum and Solana."
+      ],
+      "unresolved_fields": [
+        "Standalone docs.mezz.finance unreachable on 2026-12-01; verify live tranche waterfall, lockup period, and audit links on app.mezz.finance."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 167,
+      "name": "Mezzanine",
+      "category": "Yield",
+      "tvl_usd": 5851280
+    },
+    {
+      "slug": "damm-capital",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.dammcap.finance/",
+      "page_section": "Overview | DAMM Capital Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Quantitative on-chain digital asset manager offering non-custodial tokenized funds (DAMMstable on Arbitrum, DAMMeth/DAMMbtc on Ethereum) via Lagoon vaults."
+      ],
+      "unresolved_fields": [
+        "Verify Lagoon settlement epoch delay, performance fee, and any jurisdiction limits at docs.dammcap.finance."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 168,
+      "name": "DAMM Capital",
+      "category": "Risk Curators",
+      "tvl_usd": 5816640
+    },
+    {
+      "slug": "alphagrowth",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://alphagrowth.io/",
+      "page_section": "AlphaGrowth Portal (HTTP 200; growth/curation overview)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "AlphaGrowth (alphagrowth.io) acts as a DeFi growth agency and vault curator on Euler/Morpho across Base, Ethereum, Unichain, and Monad."
+      ],
+      "unresolved_fields": [
+        "Public portal focuses on B2B growth services without listing exact retail vault contracts or fee schedules."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 169,
+      "name": "alphagrowth",
+      "category": "Risk Curators",
+      "tvl_usd": 5798353
+    },
+    {
+      "slug": "goonfi",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "research_only",
+      "source_url": "https://solanacompass.com/",
+      "page_section": "On-chain Prop AMM Program goonuddt... (no official site/docs)",
+      "source_tier": "secondary_tracker_only",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "GoonFi is a proprietary dark AMM on Solana (V2 program goonuddtQRrWqqn5nFyczVKaie28f3kDkHWkHtURSLE) with NO user-facing frontend, NO public docs, and NO retail LP pools.",
+        "Operates strictly via private capital routed through Jupiter aggregator."
+      ],
+      "unresolved_fields": [
+        "No public retail liquidity or direct interaction path exists."
+      ],
+      "assumptions_labeled": [
+        "Research-only active review time (minutes) is a planner assumption; execution spend is strictly $0 while blocked."
+      ],
+      "rank_by_tvl": 170,
+      "name": "GoonFi",
+      "category": "Dexs",
+      "tvl_usd": 5227088
+    },
+    {
+      "slug": "monarq",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "provisional_partial",
+      "source_url": "https://www.monarq-am.com/",
+      "page_section": "Monarq Asset Management Portal + Upshift Flare Pool (HTTP 200)",
+      "source_tier": "first_party_homepage",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Monarq Asset Management curates the Monarq XRP Yield Vault (MXRPY) on Flare Network using Upshift institutional vault infrastructure."
+      ],
+      "unresolved_fields": [
+        "Homepage lacks standalone technical vault docs; verify FXRP onboarding, exact Upshift cooldown, and geo-terms at app.upshift.finance."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 171,
+      "name": "Monarq",
+      "category": "Risk Curators",
+      "tvl_usd": 5132234
+    },
+    {
+      "slug": "nucleus",
+      "previous_evidence_level": "snapshot_derived_verify",
+      "route_decision": "verified_primary",
+      "source_url": "https://docs.nucleusearn.io/",
+      "page_section": "Welcome to Nucleus | Nucleus Docs (HTTP 200)",
+      "source_tier": "first_party_docs",
+      "access_date": "2026-12-01",
+      "supported_facts": [
+        "Network-layer yield aggregator built on BoringVault/Teller/Accountant/Manager modules across Plume Mainnet, Ethereum, Arbitrum, and Swellchain."
+      ],
+      "unresolved_fields": [
+        "Verify specific network-vault withdrawal queue cooldown and partner points campaign at app.nucleusearn.io."
+      ],
+      "assumptions_labeled": [
+        "Round-trip gas USD, bridge/funding fee USD, slippage bps, starter capital USD, active minutes, and elapsed holding days are planner assumptions, not published protocol guarantees."
+      ],
+      "rank_by_tvl": 172,
+      "name": "Nucleus",
+      "category": "Yield Aggregator",
+      "tvl_usd": 5007171
+    }
+  ]
+}

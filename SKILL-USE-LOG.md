@@ -57,10 +57,10 @@ Records selective methodological application from the five pinned skill reposito
    - **Verification:** Bootstrap SE proved `M3` growth (`+0.035 ± 0.154`, 59.4% sign stability) and `M4` age (`-0.342 ± 0.343`, 83.8% sign stability) lack robust cross-sectional support.
 
 9. **`0xArchiveIO/0xarchive-quant` @ `a08fbe44bfb70fb2c7a79fba2988aab8bf2604c5` — `skills/backtest/SKILL.md`**
-   - **Method retained:** Preregister specification and kill/selection criteria (`MODEL-SPEC.md`) before first run; record every trial in an append-only ledger (`data/experiment-ledger.jsonl`); distinguish measured vs inferred vs untested quantities; open the recent-listing transfer stress once after lock.
+   - **Method retained:** Preregister specification and kill/selection criteria (`MODEL-SPEC.md`) before first run; record every trial in an append-only ledger (`data/experiment-ledger.jsonl`); distinguish measured vs inferred vs untested quantities.
    - **Incompatible assumptions removed:** `0xbt` Rust/Python engine, Hyperliquid perps Parquet data, `OXARCHIVE_API_KEY`, and deflated Sharpe ratio.
    - **Artifact changed:** `MODEL-SPEC.md`, `data/experiment-ledger.jsonl`, `data/locked-model.json`.
-   - **Verification:** All 8 declared trials recorded; `M1` locked under preregistered 1-SE parsimony rule (`CV5 x3.70` vs `M0 x4.91`).
+   - **Verification:** All 8 declared trials recorded; `M1` locked under preregistered 1-SE parsimony rule (Fixed `M1` CV5 `×3.93` vs `M0` `×5.22`; corrected stale v1 draft numbers `×3.70` / `×4.91` and removed overclaimed `"single-use"` phrasing in the `v3` continuation).
 
 ## M3 Applications
 
@@ -82,7 +82,7 @@ Records selective methodological application from the five pinned skill reposito
     - **Method retained:** Reader-decision-first hierarchy leading immediately to the ranked table; restrained 4-color warm-neutral editorial palette (`#F6F3EC` paper, `#181A1F` ink, `#0F6B6B` teal accent, `#A15206` amber caveats); progressive disclosure via slug-keyed detail modal and 3 tabs; explicit empty-state, keyboard/Escape, and offline copy/select fallback handling.
     - **Incompatible assumptions removed:** BI tool selection, real-time refresh, React.lazy, Tailwind, dynamic ESM imports, and fake loading animations (replaced with zero-dependency `file://`-safe classic scripts and plain CSS).
     - **Artifact changed:** `dashboard/index.html`, `dashboard/app.css`, `dashboard/app.js`, `dashboard/radar.js`.
-    - **Verification:** Total `dashboard/` source is `62,504` bytes (<65,536 dossier cap) with zero `http://`/`https://` strings.
+    - **Verification:** Total `dashboard/` source is `64,354` bytes in `v3` (down from `64,392` in `v2`, `< 65,536` dossier cap; `64,694 / 65,536` in `dossier.json`, `truncated = false`) with zero `http://`/`https://` strings.
 
 13. **`vercel-labs/agent-skills` @ v1.1.0 (`web-interface-guidelines` @ `434b7f91364665f2f733b310ec54809bf8f37937`) — `web-design-guidelines`**
     - **Method retained:** Skip link, semantic `<button>`/`<label>`/`<table>` headers, `:focus-visible` outlines, `font-variant-numeric: tabular-nums`, `prefers-reduced-motion`, `autocomplete="off"` + `spellcheck="false"` on search, `aria-live="polite"` status strip, and long-name `overflow-wrap: anywhere`.
@@ -109,3 +109,25 @@ Records selective methodological application from the five pinned skill reposito
     - **Incompatible assumptions removed:** Custodial trade-settlement/FIX reconciliation.
     - **Artifact changed:** `dashboard/radar.js` (`verifyIntegrity`), `scripts/validate.ts`, `READY-REPORT.md`.
     - **Verification:** Browser recomputation matched `main.ts` seal `412c902d` identically and raised red `INTEGRITY FAIL` (`4f996ded`) when `data.js` was deliberately tampered.
+
+## `v3` Continuation Applications
+
+17. **`JoelLewis/finance_skills` @ `90a62e205583062044697ad83d97fca1b12ad9b8` — `plugins/wealth-management/skills/digital-assets/SKILL.md`, `plugins/data-integration/skills/reference-data/SKILL.md`, `plugins/core/skills/statistics-fundamentals/SKILL.md`**
+    - **Method retained:** Verify every protocol identity, active product, access restriction, and withdrawal path from first-party sources; downgrade non-farmable/retired/existing-token/dark-AMM routes honestly to `research_only` at `$0` spend; label non-parametric bootstrap resample shares accurately (never as formal hypothesis-test p-values) and separate estimands explicitly.
+    - **Artifact changed:** `scripts/provisional_research_data.py`, `scripts/build_m3_routes.py`, `route-verification.json`, `data/route-verification.json`, `data/routes.json`, `data/sources.json`, `scripts/run_m2_validation_v3.py`, `data/model-validation.json`, `audit/validation-v3-audit.json`.
+    - **Verification:** 94/94 provisional rows individually researched + 5 spot-checks (`100` `verified_primary`, `32` `provisional_partial`, `40` `research_only`, `99.13%` unique steps); direct `M1 vs M0` paired family bootstrap reported as `97.6%` resample share (`Δ=-0.283 ± 0.149`).
+
+18. **`ml4t/skills` @ `691857537a0c8befc11dc2f2ad7a458b7c7e801c` — `concepts/data-leakage/SKILL.md` & `backtest/cost-model/SKILL.md`**
+    - **Method retained:** Enforce strictly outer-family-disjoint inner 4-fold cross-fitting (`salt='inner-cal-v3'`) for interval calibration and verify zero target leakage programmatically via automated `10×` outer-target mutation tests across all 5 outer folds; separate protocol facts from assumed gas/slippage/effort parameters.
+    - **Artifact changed:** `VALIDATION-CONTINUATION-SPEC.md`, `scripts/run_m2_validation_v3.py`, `dashboard/radar.js` (`disjointM1Calibration`), `scripts/validate.ts`.
+    - **Verification:** 5/5 outer folds passed target-mutation leakage check in both Python and live JS with exact hit parity (`45/89 = 50.6%` P25–P75, `71/89 = 79.8%` P10–P90).
+
+19. **`microsoft/cat-agent-skills` @ `2166cd4b1152a41daff3cd59df80cc504bae1d61` — `submissions/browser-uat-analyst/SKILL.md` & `submissions/agent-evaluation-designer/SKILL.md`**
+    - **Method retained:** Expand offline browser UAT matrix to verify all `v3` UI states (separated estimands, zero `"single-use"`, `100/32/40` route filters, 3 sampled revised route modals) and run a fresh blinded 10-call `v3` mock-judge suite preserving order splits honestly.
+    - **Artifact changed:** `scripts/browser_uat_capture.mjs`, `audit/browser-uat.json`, `audit/mock-judge-verdicts-v3.json`, `screenshots/{1-board,2-detail,3-filtered}.png`.
+    - **Verification:** `21/21` offline Edge UAT checks passed; `10/10` blinded `v3` mock-judge calls recorded verbatim (`v3 vs v2` `0.70`, `v3 vs starter` `0.90`, cover-only vs current top-3 `0.65 / 0.55 [split -1/+2] / 0.65`).
+
+20. **`NickCrew/Claude-Cortex` @ `dd2b0d798cf00807bd71998758a76c14d686d3bd` — `skills/verification-before-completion/SKILL.md`**
+    - **Method retained:** Re-verify every byte count, hash, replay identity, and untouched Section 9 invariant directly from disk before final handoff; never claim untested transcript or production validity.
+    - **Artifact changed:** `CONTINUATION-AUDIT.md`, `READY-REPORT.md`, `TASKS.md`.
+    - **Verification:** Exact `247,940` B snapshot size corrected; `output-a == output-b` byte-identical; `7/7` gate checks and `8/8` mutation/leakage checks passed; Section 9 of `READY-REPORT.md` preserved untouched.

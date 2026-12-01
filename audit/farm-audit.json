@@ -1,29 +1,35 @@
 {
   "total_ranked_routes": 172,
-  "watchlist_verified_or_research_only": 40,
+  "watchlist_verified_or_research_only": 39,
   "top30_verified_or_research_only": 30,
-  "evidence_level_counts": {
-    "verified_primary": 58,
+  "provisional_94_individually_researched": 94,
+  "provisional_94_outcomes": {
+    "verified_primary": 43,
     "research_only": 20,
-    "snapshot_derived_verify": 94
+    "provisional_partial": 31
+  },
+  "evidence_level_counts": {
+    "verified_primary": 100,
+    "research_only": 40,
+    "provisional_partial": 32
   },
   "route_type_counts": {
-    "curator_market": 33,
-    "allocator_vault": 45,
-    "research_only": 20,
+    "curator_market": 31,
+    "allocator_vault": 41,
+    "research_only": 40,
     "prediction_market": 2,
     "rwa_onboarding": 5,
-    "lending_supply": 21,
-    "restaking": 11,
+    "lending_supply": 18,
+    "restaking": 9,
     "basis_stablecoin": 4,
-    "derivatives": 12,
+    "derivatives": 11,
     "network_participation": 1,
-    "dex_liquidity": 18
+    "dex_liquidity": 10
   },
   "step_count_per_row": 4,
   "step_char_min": 157,
   "step_char_max": 395,
-  "unique_step_strings": 654,
+  "unique_step_strings": 682,
   "total_step_strings": 688,
-  "uniqueness_ratio": 0.9506
+  "uniqueness_ratio": 0.9913
 }
