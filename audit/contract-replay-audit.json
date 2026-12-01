@@ -6,12 +6,12 @@
     {
       "check": "dashboard_files",
       "pass": true,
-      "detail": "4 files, 64354 bytes, 0 remote URLs"
+      "detail": "4 files, 64997 bytes, 0 remote URLs"
     },
     {
       "check": "board_file",
       "pass": true,
-      "detail": "172 rows, 309823 bytes"
+      "detail": "172 rows, 307843 bytes"
     },
     {
       "check": "sorted_by_value",
@@ -31,12 +31,12 @@
     {
       "check": "screenshots",
       "pass": true,
-      "detail": "1-board.png:1440x1000(181964B), 2-detail.png:1440x1000(234832B), 3-filtered.png:1440x1000(170082B)"
+      "detail": "1-board.png:1440x1000(191617B), 2-detail.png:1440x1000(238322B), 3-filtered.png:1440x1000(186388B), 4-validation.png:1440x1000(108174B)"
     },
     {
       "check": "dossier_matches",
       "pass": true,
-      "detail": "bytes=849001 (<=1.5MiB), exactVendorMatch=true, textBytes=64694/65536, truncated=false"
+      "detail": "bytes=1033082 (<=1.5MiB), exactVendorMatch=true, textBytes=65335/65536, truncated=false"
     }
   ],
   "all_gate_passed": true,
@@ -74,55 +74,64 @@
     {
       "name": "feature_sensitivity_non_hardcoded",
       "caught": true,
-      "detail": "symbiotic TVL 2x: 19278447 -> 25709529"
+      "detail": "symbiotic TVL 2x: 3919308 -> 5306447"
     },
     {
       "name": "js_disjoint_cal_leakage_and_py_parity",
       "caught": true,
       "detail": "5/5 folds leak-free=true, JS(45/71)==Py(45/71)=true"
+    },
+    {
+      "name": "v4_live_launch_odds_and_noise_ctrl",
+      "caught": true,
+      "detail": "n=493, L5 Brier=0.1861 < Const=0.2246 & Noise=0.2256, M1=1.3691 < M1_noise=1.4355"
     }
   ],
   "all_mutations_caught": true,
   "output_manifest": {
     "board.json": {
-      "bytes": 309823,
-      "sha256": "4a3b59e410c28c825ab6b7edfb48549bb8c9312e9c7fed9f660b1c9aad7112a2"
+      "bytes": 307843,
+      "sha256": "2417d413b63329802faaf5577fd58d6caff5c9e3817128948594be69e30e0573"
     },
     "dashboard/app.css": {
-      "bytes": 10857,
-      "sha256": "09c8fdf4d8c755fe9cc6cd47886eaaa99da5eed04a0df61d0589b42deac4e4fb"
+      "bytes": 9047,
+      "sha256": "3d914f65e51d7e6736af335d776de3b8ecdb60d4f21dd056e4fd11d6a216f497"
     },
     "dashboard/app.js": {
-      "bytes": 28045,
-      "sha256": "13fd3b425b1f6814a91b93d7d0d9c0f516cf434890142c2bb968e1b6e3c7d68f"
+      "bytes": 29780,
+      "sha256": "4bd867bcb898fbf2112e281134bfa73f06aee9f333ab18d6df1dadfbe1f1d826"
     },
     "dashboard/index.html": {
-      "bytes": 726,
-      "sha256": "56a3b0f54470b8123a4dd976d55c75a4dc075f87ff4be4705a29c47b44de7f72"
+      "bytes": 614,
+      "sha256": "128bb00824db4f06b6edd1c4d8e6f8ac85ed0bd7047e670d629ef306366fabf0"
     },
     "dashboard/radar.js": {
-      "bytes": 24726,
-      "sha256": "30b815116f5583f00711cd9ad32603754cbb8d22efb2a0cef08f1be2acdb5ab7"
+      "bytes": 25556,
+      "sha256": "801ccc732c4bee7cb9841a519d2d840ca15481d2713e1f927ea656e31f73fd71"
     },
     "data.js": {
-      "bytes": 740086,
-      "sha256": "e6a5c681b55f4e6a73fe3c5cac72bab6d739c79e776fc8de8fc35fe58a4fb8b5"
+      "bytes": 738512,
+      "sha256": "6029df9cb96d1726828b4189cc2f6b37f2a1fbfe92d440f79f1979c3066eacaa"
     },
     "dossier.json": {
-      "bytes": 849001,
-      "sha256": "d2c90e11420fb4ade17e956940004446c9b636a584256fd553abdc42ad95bb05"
+      "bytes": 1033082,
+      "sha256": "14498b3b0799bb442582cd905fb5dabaa398d7dd2ab47a21f3b028ae380a4326"
     },
     "screenshots/1-board.png": {
-      "bytes": 181964,
-      "sha256": "907dd878865433b6c3fdd2aa6187c3058286c70c44cf11e87d3e86c51a74085e"
+      "bytes": 191617,
+      "sha256": "e6fe1fc69240ce218e33ead9a75ad188df41fcd868d61ef72f1794a8d9a4fb2b"
     },
     "screenshots/2-detail.png": {
-      "bytes": 234832,
-      "sha256": "906921ca0880d711eb55c70caebaf5d8f07ccd912173630d1d9e38a8efc33733"
+      "bytes": 238322,
+      "sha256": "5d11b25ed2ac96391b42f49c8b6b0aee557bbfc2cfd11d865200d15d695f3c49"
     },
     "screenshots/3-filtered.png": {
-      "bytes": 170082,
-      "sha256": "7e013a3d06223d55d0eb04a14bbfc048c4a7e4e86ff61b1f9fe7ba8e14f1e492"
+      "bytes": 186388,
+      "sha256": "abb4c68d267fa5415ef8d3fc3aae25fe41dca4a90000ecfc8ba3336e3df38784"
+    },
+    "screenshots/4-validation.png": {
+      "bytes": 108174,
+      "sha256": "35c3cac6c9dd7101c2329742f8cbe0b0f7830078b6295cfce1bf8e55ab3aee9a"
     }
   }
 }

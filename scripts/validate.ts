@@ -271,6 +271,42 @@ mutations.push({
   detail: `5/5 folds leak-free=${leakFreeAll}, JS(${baseCal.hit50}/${baseCal.hit80})==Py(${pyMv.family_disjoint_interval_calibration_M1.p25_p75_hits}/${pyMv.family_disjoint_interval_calibration_M1.p10_p90_hits})=${pyParity}`,
 });
 
+// 5. v4 Live Launch-Odds & Noise-Control Check
+const outABoard = JSON.parse(readFileSync(join(outA, 'board.json'), 'utf8')) as { rows: Array<{ slug: string; launch_odds_12m: number; cond_cap_usd: number; implied_value_usd: number }> };
+const RadarFull = require(join(REPO, 'dashboard', 'radar.js')) as {
+  buildRadar: (s: unknown, c: unknown) => {
+    launch_model: { n_train: number; ladder: Array<{ id: string; cv5: { brier: number; logloss: number } }> };
+    validation: { leak_pass_folds: number; ladder: Array<{ id: string; cv5: { med_ale: number } }> };
+  };
+};
+const rawSnap = JSON.parse(readFileSync(SNAP_PATH, 'utf8'));
+const routesObj = JSON.parse(readFileSync(join(REPO, 'data', 'routes.json'), 'utf8'));
+const exclObj: Record<string, unknown> = {}, famObj: Record<string, string> = {}, flagObj: Record<string, unknown> = {};
+for (const r of clsRows) {
+  if (r.family_id && r.family_id !== r.slug) famObj[String(r.slug)] = String(r.family_id);
+  if (r.primary_state === 'excluded_non_token' && (String(r.rule_id).startsWith('EXCL_SNAPSHOT_') || String(r.rule_id).startsWith('EXCL_VERIFIED_'))) {
+    exclObj[String(r.slug)] = { rule_id: r.rule_id, family_id: r.family_id, reason: r.reason };
+  }
+  if (r.status_flag !== 'clean' || r.ambiguity || r.entity_note) flagObj[String(r.slug)] = { flag: r.status_flag, ambiguity: r.ambiguity, note: r.entity_note };
+}
+const fullRun = RadarFull.buildRadar(rawSnap, { exclusions: exclObj, families: famObj, flags: flagObj, routes: routesObj });
+const lBy = Object.fromEntries(fullRun.launch_model.ladder.map((m) => [m.id, m]));
+const cBy = Object.fromEntries(fullRun.validation.ladder.map((m) => [m.id, m]));
+const v4LivePass =
+  fullRun.launch_model.n_train === 493 &&
+  lBy.L5_age_tvl_g7!.cv5.brier < lBy.L0_const!.cv5.brier &&
+  lBy.L5_age_tvl_g7!.cv5.brier < lBy.L_noise!.cv5.brier &&
+  lBy.L5_age_tvl_g7!.cv5.logloss < lBy.L0_const!.cv5.logloss &&
+  cBy.M1!.cv5.med_ale < cBy.M0!.cv5.med_ale &&
+  cBy.M1!.cv5.med_ale < cBy.M1_noise!.cv5.med_ale &&
+  fullRun.validation.leak_pass_folds === 5 &&
+  outABoard.rows.every((r) => r.launch_odds_12m > 0 && r.launch_odds_12m < 1 && Math.abs(r.implied_value_usd - Math.round(r.cond_cap_usd * r.launch_odds_12m)) <= 1);
+mutations.push({
+  name: 'v4_live_launch_odds_and_noise_ctrl',
+  caught: v4LivePass,
+  detail: `n=${fullRun.launch_model.n_train}, L5 Brier=${lBy.L5_age_tvl_g7!.cv5.brier} < Const=${lBy.L0_const!.cv5.brier} & Noise=${lBy.L_noise!.cv5.brier}, M1=${cBy.M1!.cv5.med_ale} < M1_noise=${cBy.M1_noise!.cv5.med_ale}`,
+});
+
 // Copy output-a to canonical output/
 const finalOut = join(REPO, 'output');
 rmSync(finalOut, { recursive: true, force: true });

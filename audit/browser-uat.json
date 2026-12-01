@@ -1,9 +1,9 @@
 {
-  "version": "v3",
-  "browser": "Microsoft Edge 158.0.4370.45 (Chromium headless CDP, offline emulation)",
-  "limitations": "Executed in headless Chromium/Edge on Windows; Firefox/Safari rendering and assistive screen-reader voice output were not tested.",
-  "passed": 21,
-  "total": 21,
+  "version": "v4",
+  "browser": "Microsoft Edge (Chromium headless CDP, offline emulation)",
+  "limitations": "Executed in headless Chromium/Edge on Windows; Firefox/Safari rendering and screen-reader audio output not tested.",
+  "passed": 23,
+  "total": 23,
   "all_passed": true,
   "checks": [
     {
@@ -22,8 +22,8 @@
     },
     {
       "name": "integrity_strip_pass",
-      "expected": "PASS with matching seal",
-      "actual": "PASS Recomputed 172/172 rows in radar.jsCensus: 758/758Watchlist: 40/40Ranks 1–172 monotoneTotal Cap: $1.69BSeal: 412c902d = main.ts",
+      "expected": "PASS with 172 clean / 170 excluded & matching seal",
+      "actual": "PASS Live radar.js172 clean pre-token (170 CEX/bridge/LST/wrapper excluded)Census 758/758 · WL 40/40Val 5/5 leak-freeEV $505.8MSeal b4983e8f = main.ts",
       "pass": true,
       "evidence": null
     },
@@ -31,6 +31,13 @@
       "name": "initial_board_rows",
       "expected": "25 rows on page 1 of 172",
       "actual": "25 rows visible of 172",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "cover_chrome_tight_and_kpi1_single_line",
+      "expected": "Table top <= 310px, KPI1 label <= 18px, dynamic peer fam",
+      "actual": "tblTop=264px, kpi1H=14px, dynFam=true",
       "pass": true,
       "evidence": null
     },
@@ -44,16 +51,23 @@
     {
       "name": "capture_1_board",
       "expected": "PNG <= 524288 bytes at 1440x1000",
-      "actual": "181964 bytes",
+      "actual": "191617 bytes",
       "pass": true,
       "evidence": "screenshots/1-board.png"
     },
     {
-      "name": "model_tab_v3_estimands",
-      "expected": "6 ladder rows + separated Fixed/Nested/Disjoint/Boot/Leakage + no single-use",
-      "actual": "{\"rows\":6,\"hasNested\":true,\"hasDisjoint\":true,\"hasBootShare\":true,\"noSingleUse\":true,\"hasLeakPass\":true}",
+      "name": "model_tab_live_validation",
+      "expected": "Both Cap (6) & Launch (6) ladders live with noise controls, temporal split, 5/5 leak PASS, no diagnostics in data.js",
+      "actual": "{\"capRows\":6,\"loRows\":6,\"hasM1Noise\":true,\"hasL5Brier\":true,\"hasL0Const\":true,\"hasLNoise\":true,\"hasDisjoint\":true,\"hasLeakPass\":true,\"noPrecomputedDiag\":true}",
       "pass": true,
-      "evidence": "work/qa-model-tab-v3.png"
+      "evidence": "screenshots/4-validation.png"
+    },
+    {
+      "name": "capture_4_validation",
+      "expected": "PNG <= 524288 bytes at 1440x1000",
+      "actual": "108174 bytes",
+      "pass": true,
+      "evidence": "screenshots/4-validation.png"
     },
     {
       "name": "census_tab_rows",
@@ -63,23 +77,30 @@
       "evidence": null
     },
     {
-      "name": "detail_modal_watchlist",
-      "expected": "Open dialog with 4 steps and 5 peers",
-      "actual": "#2 Steakhouse Financial Watchlist (4 steps, 5 peers)",
+      "name": "detail_modal_v4_breakdown_and_route",
+      "expected": "Dialog with 3-input breakdown, 4 steps, 5 peers, eligibility & access_date",
+      "actual": "{\"open\":true,\"title\":\"#3 Steakhouse Financial Watchlist Watch\",\"steps\":4,\"peers\":5,\"breakdownSteps\":3,\"hasEligibility\":true,\"hasAccessDate\":true}",
       "pass": true,
       "evidence": null
     },
     {
       "name": "capture_2_detail",
       "expected": "PNG <= 524288 bytes at 1440x1000",
-      "actual": "234832 bytes",
+      "actual": "238322 bytes",
       "pass": true,
       "evidence": "screenshots/2-detail.png"
     },
     {
+      "name": "modal_tab_focus_trap",
+      "expected": "Shift+Tab wraps close-detail -> sc-share, Tab wraps sc-share -> close-detail",
+      "actual": "back=sc-share, fwd=close-detail",
+      "pass": true,
+      "evidence": null
+    },
+    {
       "name": "scenario_recalculates",
       "expected": "Recomputes principal $5,000 and hypothetical receipt",
-      "actual": "Explicit Fees + Slip$1.20Opp. + Effort Cost$51.57Total Scenario Cost$52.77Principal Exposed$5,000Break-even a × s1.02e-4%Hypothetical Receip",
+      "actual": "Explicit Fees$1.20Opp + Effort$51.57Total Cost$52.77Exposed Cap$5,000Break-even a×s3.6e-4%Hyp. Receipt$148 (Net $95)",
       "pass": true,
       "evidence": null
     },
@@ -91,44 +112,37 @@
       "evidence": null
     },
     {
-      "name": "filtered_view_early_solana",
-      "expected": "Non-empty filtered Solana early candidates",
-      "actual": "{\"count\":21,\"firstSlug\":\"project-0\",\"meta\":\"Showing 21 of 172 rows · click row for detail\"}",
+      "name": "sandbox_preview_and_farm_filter",
+      "expected": "Sandbox Preview active with 18m sim + Farm filter",
+      "actual": "{\"modeText\":\"Sandbox Preview\",\"sbBoxActive\":true,\"count\":25,\"meta\":\"Showing 68/172 · click row for detail\",\"hasSimLabel\":true}",
       "pass": true,
       "evidence": null
     },
     {
       "name": "capture_3_filtered",
       "expected": "PNG <= 524288 bytes at 1440x1000",
-      "actual": "170082 bytes",
+      "actual": "186388 bytes",
       "pass": true,
       "evidence": "screenshots/3-filtered.png"
     },
     {
-      "name": "v3_route_status_filters",
-      "expected": "100 verified, 32 partial, 40 research_only",
-      "actual": "{\"verified\":\"Showing 100 of 172 rows · click row for detail\",\"partial\":\"Showing 32 of 172 rows · click row for detail\",\"research_only\":\"Showing 40 of 172 rows · click row for detail\"}",
+      "name": "sandbox_reset_to_locked_fit",
+      "expected": "1-click Reset restores Locked Fit & 12m L5",
+      "actual": "{\"modeText\":\"Locked Fit\",\"hasL5\":true}",
       "pass": true,
       "evidence": null
     },
     {
-      "name": "v3_revised_route_details",
-      "expected": "All 3 sampled revised routes open with accurate updated evidence/docs",
-      "actual": "{\"hylo-protocol\":{\"opened\":true,\"hasExpected\":true},\"bisonfi\":{\"opened\":true,\"hasExpected\":true},\"vishwa\":{\"opened\":true,\"hasExpected\":true}}",
+      "name": "v4_verdict_filters",
+      "expected": "61 Farm, 70 Watch, 41 Research",
+      "actual": "{\"farm\":\"Showing 61/172 · click row for detail\",\"watch\":\"Showing 70/172 · click row for detail\",\"research\":\"Showing 41/172 · click row for detail\"}",
       "pass": true,
       "evidence": null
     },
     {
       "name": "empty_state_and_reset",
-      "expected": "Shows empty state and resets to 172 of 172",
-      "actual": "No protocols match the current filters.Reset all filters -> Showing 172 of 172 rows · click row for detail",
-      "pass": true,
-      "evidence": null
-    },
-    {
-      "name": "numeric_sort_keeps_rank",
-      "expected": "Age sort reorders rows while preserving canonical # rank",
-      "actual": "{\"rankCell\":\"9\",\"name\":\"Polymarket InternationalAbove $50M\"}",
+      "expected": "Shows empty state and resets to 172/172",
+      "actual": "No protocols match filters.Reset filters -> Showing 172/172 · click row for detail",
       "pass": true,
       "evidence": null
     },
@@ -137,19 +151,19 @@
       "expected": "scrollWidth <= 390",
       "actual": "{\"scrollW\":390,\"clientW\":390}",
       "pass": true,
-      "evidence": "work/qa-mobile-390.png"
+      "evidence": null
     },
     {
       "name": "zoom_200_usable",
       "expected": "Renders cleanly at 200% zoom without page overflow",
       "actual": "{\"scrollW\":705,\"hasTable\":true}",
       "pass": true,
-      "evidence": "work/qa-zoom-200.png"
+      "evidence": null
     },
     {
       "name": "adversarial_tamper_detected",
       "expected": "Tampered board triggers red INTEGRITY FAIL",
-      "actual": "INTEGRITY FAIL Expected seal 412c902d, got 4f996ded (recomputed 412c902d).",
+      "actual": "INTEGRITY FAIL Expected b4983e8f, got fd6994e0 (recomp b4983e8f).",
       "pass": true,
       "evidence": null
     }

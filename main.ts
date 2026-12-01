@@ -90,7 +90,7 @@ function parseSnapshot(text: string): Snapshot {
   return raw as unknown as Snapshot;
 }
 
-function loadCatalogs(): { catalogs: Catalogs; sources: unknown[]; diagnostics: Record<string, unknown> } {
+function loadCatalogs(): { catalogs: Catalogs; sources: unknown[] } {
   const dataDir = join(here, 'data');
   const cls = JSON.parse(readFileSync(join(dataDir, 'classification.json'), 'utf8')) as Array<{
     slug: string;
@@ -104,15 +104,6 @@ function loadCatalogs(): { catalogs: Catalogs; sources: unknown[]; diagnostics: 
   }>;
   const routes = JSON.parse(readFileSync(join(dataDir, 'routes.json'), 'utf8')) as Record<string, Record<string, unknown>>;
   const sources = JSON.parse(readFileSync(join(dataDir, 'sources.json'), 'utf8')) as unknown[];
-  const mv = JSON.parse(readFileSync(join(dataDir, 'model-validation.json'), 'utf8')) as Record<string, unknown>;
-  const diagnostics = {
-    source_file: 'data/model-validation.json (embedded measured Python audit)',
-    nested_cv5: (mv.separated_estimands as Record<string, unknown>)?.nested_1se_selection_cv5 ?? mv.nested_cv5_procedure,
-    disjoint_nested_cal: mv.family_disjoint_nested_selection_calibration,
-    m1_vs_m0_boot: mv.direct_bootstrap_m1_vs_m0,
-    m3_growth_boot: (mv.bootstrap_coefficient_stability as Record<string, Record<string, unknown>>)?.M3?.growth_7d_clipped,
-    leakage_all_pass: (mv.target_mutation_leakage_check as Record<string, unknown>)?.all_folds_leak_free ?? false,
-  };
 
   const exclusions: Catalogs['exclusions'] = {};
   const families: Catalogs['families'] = {};
@@ -126,7 +117,7 @@ function loadCatalogs(): { catalogs: Catalogs; sources: unknown[]; diagnostics: 
       flags[row.slug] = { flag: row.status_flag, ambiguity: row.ambiguity, note: row.entity_note };
     }
   }
-  return { catalogs: { exclusions, families, flags, routes }, sources, diagnostics };
+  return { catalogs: { exclusions, families, flags, routes }, sources };
 }
 
 function validateBoardContract(rows: BoardRow[], snapshot: Snapshot): string | null {
@@ -182,7 +173,7 @@ const outDir = arg('output', process.env.MAKEFUN_OUTPUT_DIR ?? '/output');
 const previewMode = hasFlag('preview');
 
 const snapshot = parseSnapshot(readFileSync(inputFile, 'utf8'));
-const { catalogs, sources, diagnostics } = loadCatalogs();
+const { catalogs, sources } = loadCatalogs();
 const radar = RadarEngine.buildRadar(snapshot, catalogs);
 const issue = validateBoardContract(radar.rows, snapshot);
 if (issue !== null) {
@@ -202,7 +193,7 @@ const boardDoc = {
     as_of: radar.as_of,
     source: radar.source,
     model_version: RadarEngine.VERSION,
-    locked_spec: 'M1',
+    locked_spec: 'M1xL5',
     board_count: radar.rows.length,
     watchlist_count: radar.watchlist_count,
     census_counts: radar.census_counts,
@@ -213,14 +204,13 @@ const boardDoc = {
 };
 writeFileSync(join(outDir, 'board.json'), `${JSON.stringify(boardDoc)}\n`);
 
-// Bulk payload outside dashboard/ (disclosed in UI; dashboard/radar.js recomputes and verifies against board_rows)
+// Bulk payload outside dashboard/ (disclosed in UI; dashboard/radar.js recomputes all models & live validation)
 const payload = {
   provisional_preview: previewMode,
   expected_fingerprint: radar.fingerprint,
   snapshot,
   catalogs,
   sources,
-  diagnostics,
   board_rows: radar.rows,
 };
 writeFileSync(join(outDir, 'data.js'), `window.RADAR_PAYLOAD=${JSON.stringify(payload)};\n`);
