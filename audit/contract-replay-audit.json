@@ -6,12 +6,12 @@
     {
       "check": "dashboard_files",
       "pass": true,
-      "detail": "4 files, 64997 bytes, 0 remote URLs"
+      "detail": "4 files, 65129 bytes, 0 remote URLs"
     },
     {
       "check": "board_file",
       "pass": true,
-      "detail": "172 rows, 307843 bytes"
+      "detail": "172 rows, 294222 bytes"
     },
     {
       "check": "sorted_by_value",
@@ -31,12 +31,12 @@
     {
       "check": "screenshots",
       "pass": true,
-      "detail": "1-board.png:1440x1000(191617B), 2-detail.png:1440x1000(238322B), 3-filtered.png:1440x1000(186388B), 4-validation.png:1440x1000(108174B)"
+      "detail": "1-board.png:1440x1000(222663B), 2-detail.png:1440x1000(149282B), 3-filtered.png:1440x1000(218415B)"
     },
     {
       "check": "dossier_matches",
       "pass": true,
-      "detail": "bytes=1033082 (<=1.5MiB), exactVendorMatch=true, textBytes=65335/65536, truncated=false"
+      "detail": "bytes=853939 (<=1.5MiB), exactVendorMatch=true, textBytes=65466/65536, truncated=false"
     }
   ],
   "all_gate_passed": true,
@@ -82,56 +82,52 @@
       "detail": "5/5 folds leak-free=true, JS(45/71)==Py(45/71)=true"
     },
     {
-      "name": "v4_live_launch_odds_and_noise_ctrl",
+      "name": "v5_live_m1_l5_bootstrap_and_econ",
       "caught": true,
-      "detail": "n=493, L5 Brier=0.1861 < Const=0.2246 & Noise=0.2256, M1=1.3691 < M1_noise=1.4355"
+      "detail": "n=493, B=100 (100% sign-hold), FARM=14, L5 Brier=0.1861, M1=1.3691"
     }
   ],
   "all_mutations_caught": true,
   "output_manifest": {
     "board.json": {
-      "bytes": 307843,
-      "sha256": "2417d413b63329802faaf5577fd58d6caff5c9e3817128948594be69e30e0573"
+      "bytes": 294222,
+      "sha256": "1cfa03b5fd37be536fbd73da21fb3760b81eba7d6a163b74ccba47edf131192e"
     },
     "dashboard/app.css": {
-      "bytes": 9047,
-      "sha256": "3d914f65e51d7e6736af335d776de3b8ecdb60d4f21dd056e4fd11d6a216f497"
+      "bytes": 9604,
+      "sha256": "1dba8dfef05723d2c24bc46fa59dff5b4c7b457244a80772a084e295c4162ae6"
     },
     "dashboard/app.js": {
-      "bytes": 29780,
-      "sha256": "4bd867bcb898fbf2112e281134bfa73f06aee9f333ab18d6df1dadfbe1f1d826"
+      "bytes": 31028,
+      "sha256": "4038998cbe10f3f84fece40a63f49ce685af75ec648df19ec9dec3d5cd5db564"
     },
     "dashboard/index.html": {
-      "bytes": 614,
-      "sha256": "128bb00824db4f06b6edd1c4d8e6f8ac85ed0bd7047e670d629ef306366fabf0"
+      "bytes": 579,
+      "sha256": "f76c9892854ddd81da3b75f7edd8b15d7db901a3cd36388b00ba0ae2f5db0d9f"
     },
     "dashboard/radar.js": {
-      "bytes": 25556,
-      "sha256": "801ccc732c4bee7cb9841a519d2d840ca15481d2713e1f927ea656e31f73fd71"
+      "bytes": 23918,
+      "sha256": "5a0aacf071bd20a51445e1b8efee7a6fab1ffd4c68c620a49814b20c2e09c886"
     },
     "data.js": {
-      "bytes": 738512,
-      "sha256": "6029df9cb96d1726828b4189cc2f6b37f2a1fbfe92d440f79f1979c3066eacaa"
+      "bytes": 724891,
+      "sha256": "949636764ea7ddefc44cc20cb095b29ce0e4709f12180fadf6ad997f76420355"
     },
     "dossier.json": {
-      "bytes": 1033082,
-      "sha256": "14498b3b0799bb442582cd905fb5dabaa398d7dd2ab47a21f3b028ae380a4326"
+      "bytes": 853939,
+      "sha256": "d5ee821ac830baa7f647b46ed83ff0954daa3a5c1dbe99b070638e8d2ec75c1c"
     },
     "screenshots/1-board.png": {
-      "bytes": 191617,
-      "sha256": "e6fe1fc69240ce218e33ead9a75ad188df41fcd868d61ef72f1794a8d9a4fb2b"
+      "bytes": 222663,
+      "sha256": "778aa82a8e306fa10be8d3dd92d573aaa62f0b8aef5af210b426c6b21cf90144"
     },
     "screenshots/2-detail.png": {
-      "bytes": 238322,
-      "sha256": "5d11b25ed2ac96391b42f49c8b6b0aee557bbfc2cfd11d865200d15d695f3c49"
+      "bytes": 149282,
+      "sha256": "e845288d670fdd0a9797776c1613166754dc1f752f1ac0e3006e70e42cca278b"
     },
     "screenshots/3-filtered.png": {
-      "bytes": 186388,
-      "sha256": "abb4c68d267fa5415ef8d3fc3aae25fe41dca4a90000ecfc8ba3336e3df38784"
-    },
-    "screenshots/4-validation.png": {
-      "bytes": 108174,
-      "sha256": "35c3cac6c9dd7101c2329742f8cbe0b0f7830078b6295cfce1bf8e55ab3aee9a"
+      "bytes": 218415,
+      "sha256": "00ae2dc6b0f0ae006f4e52658212b776f11400e1aa9b6e66651e835ee8864873"
     }
   }
 }

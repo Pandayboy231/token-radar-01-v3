@@ -1,9 +1,9 @@
 {
-  "version": "v4",
+  "version": "v5",
   "browser": "Microsoft Edge (Chromium headless CDP, offline emulation)",
   "limitations": "Executed in headless Chromium/Edge on Windows; Firefox/Safari rendering and screen-reader audio output not tested.",
-  "passed": 23,
-  "total": 23,
+  "passed": 19,
+  "total": 19,
   "all_passed": true,
   "checks": [
     {
@@ -21,23 +21,23 @@
       "evidence": null
     },
     {
-      "name": "integrity_strip_pass",
-      "expected": "PASS with 172 clean / 170 excluded & matching seal",
-      "actual": "PASS Live radar.js172 clean pre-token (170 CEX/bridge/LST/wrapper excluded)Census 758/758 · WL 40/40Val 5/5 leak-freeEV $505.8MSeal b4983e8f = main.ts",
+      "name": "integrity_6_badges_pass",
+      "expected": "6 green badges with PASS & Ranks 1–172 Non-Rising",
+      "actual": "badges=6, nonRising=true",
       "pass": true,
       "evidence": null
     },
     {
-      "name": "initial_board_rows",
-      "expected": "25 rows on page 1 of 172",
-      "actual": "25 rows visible of 172",
+      "name": "board_kpis_evidence_scatter",
+      "expected": "6 KPI cards, 3 Evidence cards, 89 SVG peer dots, bootstrap ±s.e., zero sci notation",
+      "actual": "{\"kpis\":6,\"evCards\":3,\"svgDots\":89,\"hasBootSe\":true,\"hasNoSciNot\":true}",
       "pass": true,
       "evidence": null
     },
     {
-      "name": "cover_chrome_tight_and_kpi1_single_line",
-      "expected": "Table top <= 310px, KPI1 label <= 18px, dynamic peer fam",
-      "actual": "tblTop=264px, kpi1H=14px, dynFam=true",
+      "name": "initial_board_rows_and_fold",
+      "expected": "25 rows on page 1 of 172, >=7 full rows above 1000px fold",
+      "actual": "rows=25/172, tblTop=402px, inFold=14",
       "pass": true,
       "evidence": null
     },
@@ -51,98 +51,70 @@
     {
       "name": "capture_1_board",
       "expected": "PNG <= 524288 bytes at 1440x1000",
-      "actual": "191617 bytes",
+      "actual": "222663 bytes",
       "pass": true,
       "evidence": "screenshots/1-board.png"
     },
     {
-      "name": "model_tab_live_validation",
-      "expected": "Both Cap (6) & Launch (6) ladders live with noise controls, temporal split, 5/5 leak PASS, no diagnostics in data.js",
-      "actual": "{\"capRows\":6,\"loRows\":6,\"hasM1Noise\":true,\"hasL5Brier\":true,\"hasL0Const\":true,\"hasLNoise\":true,\"hasDisjoint\":true,\"hasLeakPass\":true,\"noPrecomputedDiag\":true}",
-      "pass": true,
-      "evidence": "screenshots/4-validation.png"
-    },
-    {
-      "name": "capture_4_validation",
-      "expected": "PNG <= 524288 bytes at 1440x1000",
-      "actual": "108174 bytes",
-      "pass": true,
-      "evidence": "screenshots/4-validation.png"
-    },
-    {
-      "name": "census_tab_rows",
-      "expected": "50 paginated census rows per page",
-      "actual": "50 rows",
-      "pass": true,
-      "evidence": null
-    },
-    {
-      "name": "detail_modal_v4_breakdown_and_route",
-      "expected": "Dialog with 3-input breakdown, 4 steps, 5 peers, eligibility & access_date",
-      "actual": "{\"open\":true,\"title\":\"#3 Steakhouse Financial Watchlist Watch\",\"steps\":4,\"peers\":5,\"breakdownSteps\":3,\"hasEligibility\":true,\"hasAccessDate\":true}",
-      "pass": true,
-      "evidence": null
-    },
-    {
-      "name": "capture_2_detail",
-      "expected": "PNG <= 524288 bytes at 1440x1000",
-      "actual": "238322 bytes",
-      "pass": true,
-      "evidence": "screenshots/2-detail.png"
-    },
-    {
-      "name": "modal_tab_focus_trap",
-      "expected": "Shift+Tab wraps close-detail -> sc-share, Tab wraps sc-share -> close-detail",
-      "actual": "back=sc-share, fwd=close-detail",
-      "pass": true,
-      "evidence": null
-    },
-    {
-      "name": "scenario_recalculates",
-      "expected": "Recomputes principal $5,000 and hypothetical receipt",
-      "actual": "Explicit Fees$1.20Opp + Effort$51.57Total Cost$52.77Exposed Cap$5,000Break-even a×s3.6e-4%Hyp. Receipt$148 (Net $95)",
-      "pass": true,
-      "evidence": null
-    },
-    {
-      "name": "escape_and_focus_return",
-      "expected": "Dialog closes and returns focus to steakhouse-financial",
-      "actual": "{\"closed\":true,\"focusedSlug\":\"steakhouse-financial\"}",
-      "pass": true,
-      "evidence": null
-    },
-    {
-      "name": "sandbox_preview_and_farm_filter",
-      "expected": "Sandbox Preview active with 18m sim + Farm filter",
-      "actual": "{\"modeText\":\"Sandbox Preview\",\"sbBoxActive\":true,\"count\":25,\"meta\":\"Showing 68/172 · click row for detail\",\"hasSimLabel\":true}",
+      "name": "farm_filter_sorted_by_nph",
+      "expected": "14 FARM rows sorted by NET/HOUR desc, single active pill per group",
+      "actual": "{\"count\":14,\"activeVerdicts\":[\"farm\"],\"activeTiers\":[\"all\"],\"firstSlug\":\"monarq\",\"firstNph\":\"+$113/hrNet +$66 · 35m\",\"lastNph\":\"+$29/hrNet +$17 · 35m\",\"meta\":\"14/172\"}",
       "pass": true,
       "evidence": null
     },
     {
       "name": "capture_3_filtered",
       "expected": "PNG <= 524288 bytes at 1440x1000",
-      "actual": "186388 bytes",
+      "actual": "218415 bytes",
       "pass": true,
       "evidence": "screenshots/3-filtered.png"
     },
     {
-      "name": "sandbox_reset_to_locked_fit",
-      "expected": "1-click Reset restores Locked Fit & 12m L5",
-      "actual": "{\"modeText\":\"Locked Fit\",\"hasL5\":true}",
+      "name": "full_page_detail_farm_plan",
+      "expected": "Full-page view with Back btn, 5 waterfall rows, 5 peers, 9 matrix cells, 4 benchmarks, 5 plan rows (4+total)",
+      "actual": "{\"hasBack\":true,\"wfRows\":5,\"peers\":5,\"mxCells\":9,\"benchTiles\":4,\"planRows\":5,\"scrollH\":1000,\"hasFarm\":true,\"hasBench\":true,\"hasDocs\":true}",
       "pass": true,
       "evidence": null
     },
     {
-      "name": "v4_verdict_filters",
-      "expected": "61 Farm, 70 Watch, 41 Research",
-      "actual": "{\"farm\":\"Showing 61/172 · click row for detail\",\"watch\":\"Showing 70/172 · click row for detail\",\"research\":\"Showing 41/172 · click row for detail\"}",
+      "name": "capture_2_detail",
+      "expected": "PNG <= 524288 bytes at 1440x1000",
+      "actual": "149282 bytes",
+      "pass": true,
+      "evidence": "screenshots/2-detail.png"
+    },
+    {
+      "name": "detail_scenario_recalculates",
+      "expected": "$25K ticket updates net to +$202 and +$404/hr",
+      "actual": "Implied Launch Value$2,210,299Rank #79 (Boot 61–95) · P 47.7%Net & Rate ($25K · 7%)+$202 · +$404/hrDrop $472.1 − Fees $39.15 − TB $230.77Con",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "escape_and_focus_return",
+      "expected": "Returns to board and restores focus to valantis-sthype-restaking",
+      "actual": "{\"closed\":true,\"focusedSlug\":\"valantis-sthype-restaking\"}",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "sandbox_live_and_reset",
+      "expected": "Sandbox re-ranks live and resets cleanly to 12m L5",
+      "actual": "{\"active\":true,\"hasSim\":true,\"sbReset\":true}",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "validation_and_census_tabs",
+      "expected": "Validation shows live Brier/bootstrap/leak PASS; Census shows 50 paginated rows",
+      "actual": "valOk=true, cenRows=50",
       "pass": true,
       "evidence": null
     },
     {
       "name": "empty_state_and_reset",
       "expected": "Shows empty state and resets to 172/172",
-      "actual": "No protocols match filters.Reset filters -> Showing 172/172 · click row for detail",
+      "actual": "No protocols match.Reset -> 172/172",
       "pass": true,
       "evidence": null
     },
@@ -163,7 +135,7 @@
     {
       "name": "adversarial_tamper_detected",
       "expected": "Tampered board triggers red INTEGRITY FAIL",
-      "actual": "INTEGRITY FAIL Expected b4983e8f, got fd6994e0 (recomp b4983e8f).",
+      "actual": "INTEGRITY FAIL Exp b4983e8f, got fd6994e0.",
       "pass": true,
       "evidence": null
     }

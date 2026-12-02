@@ -149,7 +149,7 @@ function validateOutputDir(outDir: string, snapshotPath: string): GateResult[] {
   const uncut = !dosObj.text.includes('[Cut at ');
   results.push({
     check: 'dossier_matches',
-    pass: exactMatch && underCap,
+    pass: exactMatch && underCap && uncut,
     detail: `bytes=${dosActual.length} (<=1.5MiB), exactVendorMatch=${exactMatch}, textBytes=${Buffer.byteLength(dosObj.text, 'utf8')}/65536, truncated=${!uncut}`,
   });
 
@@ -271,12 +271,15 @@ mutations.push({
   detail: `5/5 folds leak-free=${leakFreeAll}, JS(${baseCal.hit50}/${baseCal.hit80})==Py(${pyMv.family_disjoint_interval_calibration_M1.p25_p75_hits}/${pyMv.family_disjoint_interval_calibration_M1.p10_p90_hits})=${pyParity}`,
 });
 
-// 5. v4 Live Launch-Odds & Noise-Control Check
-const outABoard = JSON.parse(readFileSync(join(outA, 'board.json'), 'utf8')) as { rows: Array<{ slug: string; launch_odds_12m: number; cond_cap_usd: number; implied_value_usd: number }> };
+// 5. v5 Live Launch-Odds, Bootstrap & Net-of-T-Bill Economics Check
+const outABoard = JSON.parse(readFileSync(join(outA, 'board.json'), 'utf8')) as {
+  rows: Array<{ slug: string; rank: number; rank_lo: number; rank_hi: number; launch_odds_12m: number; cond_cap_usd: number; implied_value_usd: number; farm_verdict: string; default_net_usd: number; default_net_per_hr: number | null }>;
+};
 const RadarFull = require(join(REPO, 'dashboard', 'radar.js')) as {
   buildRadar: (s: unknown, c: unknown) => {
     launch_model: { n_train: number; ladder: Array<{ id: string; cv5: { brier: number; logloss: number } }> };
     validation: { leak_pass_folds: number; ladder: Array<{ id: string; cv5: { med_ale: number } }> };
+    bootstrap: { B: number; m1: { t_se: number; t_sh: number }; l5: { a_sh: number; t_sh: number; g_sh: number } };
   };
 };
 const rawSnap = JSON.parse(readFileSync(SNAP_PATH, 'utf8'));
@@ -292,7 +295,8 @@ for (const r of clsRows) {
 const fullRun = RadarFull.buildRadar(rawSnap, { exclusions: exclObj, families: famObj, flags: flagObj, routes: routesObj });
 const lBy = Object.fromEntries(fullRun.launch_model.ladder.map((m) => [m.id, m]));
 const cBy = Object.fromEntries(fullRun.validation.ladder.map((m) => [m.id, m]));
-const v4LivePass =
+const farmCnt = outABoard.rows.filter((r) => r.farm_verdict === 'farm').length;
+const v5LivePass =
   fullRun.launch_model.n_train === 493 &&
   lBy.L5_age_tvl_g7!.cv5.brier < lBy.L0_const!.cv5.brier &&
   lBy.L5_age_tvl_g7!.cv5.brier < lBy.L_noise!.cv5.brier &&
@@ -300,11 +304,17 @@ const v4LivePass =
   cBy.M1!.cv5.med_ale < cBy.M0!.cv5.med_ale &&
   cBy.M1!.cv5.med_ale < cBy.M1_noise!.cv5.med_ale &&
   fullRun.validation.leak_pass_folds === 5 &&
-  outABoard.rows.every((r) => r.launch_odds_12m > 0 && r.launch_odds_12m < 1 && Math.abs(r.implied_value_usd - Math.round(r.cond_cap_usd * r.launch_odds_12m)) <= 1);
+  fullRun.bootstrap.B === 100 &&
+  fullRun.bootstrap.m1.t_sh === 100 &&
+  fullRun.bootstrap.l5.a_sh === 100 &&
+  fullRun.bootstrap.l5.t_sh === 100 &&
+  fullRun.bootstrap.l5.g_sh === 100 &&
+  farmCnt === 14 &&
+  outABoard.rows.every((r) => r.launch_odds_12m > 0 && r.launch_odds_12m < 1 && r.rank_lo >= 1 && r.rank_lo <= r.rank_hi && Math.abs(r.implied_value_usd - Math.round(r.cond_cap_usd * r.launch_odds_12m)) <= 1);
 mutations.push({
-  name: 'v4_live_launch_odds_and_noise_ctrl',
-  caught: v4LivePass,
-  detail: `n=${fullRun.launch_model.n_train}, L5 Brier=${lBy.L5_age_tvl_g7!.cv5.brier} < Const=${lBy.L0_const!.cv5.brier} & Noise=${lBy.L_noise!.cv5.brier}, M1=${cBy.M1!.cv5.med_ale} < M1_noise=${cBy.M1_noise!.cv5.med_ale}`,
+  name: 'v5_live_m1_l5_bootstrap_and_econ',
+  caught: v5LivePass,
+  detail: `n=${fullRun.launch_model.n_train}, B=${fullRun.bootstrap.B} (100% sign-hold), FARM=${farmCnt}, L5 Brier=${lBy.L5_age_tvl_g7!.cv5.brier}, M1=${cBy.M1!.cv5.med_ale}`,
 });
 
 // Copy output-a to canonical output/

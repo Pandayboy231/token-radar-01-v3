@@ -172,9 +172,36 @@ if (!existsSync(inputFile)) {
 const outDir = arg('output', process.env.MAKEFUN_OUTPUT_DIR ?? '/output');
 const previewMode = hasFlag('preview');
 
+function compileFarmSteps(row: BoardRow, route?: Record<string, unknown>): string[] {
+  const r = (route || {
+    site: 'defillama.com/protocol/' + row.slug, product: row.name, route_type: 'research_only',
+    network: (Array.isArray(row.chains) && row.chains[0]) || 'Primary', eligibility: 'Verify docs first',
+    active_min: 25, access_date: '2026-12-01', entry_action: 'Verify docs & exit.',
+    maintenance: 'Monitor docs.', exit_rule: 'Hold $0 until verified.', risks: 'Unverified docs.',
+  }) as Record<string, unknown>;
+  const acc = r.access_date ? `; ${r.access_date}` : '';
+  const cap = Number(r.min_capital_usd || 500);
+  const gas = Number(r.gas_usd || 0), br = Number(r.bridge_fee_usd || 0), slip = Number(r.slippage_bps || 0);
+  const txC = Math.round((gas + br + cap * (slip / 10000)) * 100) / 100;
+  const actM = Number(r.active_min || 25);
+  const steps = r.route_type === 'research_only' ? [
+    `Verify docs (${r.site}${acc}): ${r.entry_action} [$0 exec; ~${actM}m].`,
+    `Eligibility (${r.network}): ${r.eligibility}. Confirm deposit, exit queue, token status. [$0; 10m].`,
+    `Monitor unfunded: ${r.maintenance} [$0 exec; 0d].`,
+    `Stop / exit: ${r.exit_rule} Risks: ${r.risks}`,
+  ] : [
+    `Eligibility (${r.evidence_level === 'verified_primary' ? 'Verified' : 'Provisional'}; ${r.site}${acc}): ${r.eligibility}. Fund ${r.network} ~$${cap.toLocaleString('en-US')} ${r.asset}. [Bridge $${br.toFixed(2)}; 10m].`,
+    `Execute (${r.product}): ${r.entry_action} [Gas ${r.tx_count}tx $${gas.toFixed(2)}; Slip ${slip}bps; ${Math.max(10, actM - 20)}m].`,
+    `Hold (${r.elapsed_days}d): ${r.maintenance} [Exposed $${cap.toLocaleString('en-US')}; Explicit ~$${txC.toFixed(2)}; ${actM}m].`,
+    `Exit & stop: ${r.exit_rule} Risks: ${r.risks} (Incentive: ${r.incentive_status}; no guaranteed airdrop).`,
+  ];
+  return steps.map((s) => { const c = s.replace(/\s+/g, ' ').trim(); return c.length > 590 ? c.slice(0, 587).trim() + '...' : c; });
+}
+
 const snapshot = parseSnapshot(readFileSync(inputFile, 'utf8'));
 const { catalogs, sources } = loadCatalogs();
 const radar = RadarEngine.buildRadar(snapshot, catalogs);
+for (const row of radar.rows) row.farm_steps = compileFarmSteps(row, catalogs.routes[row.slug]);
 const issue = validateBoardContract(radar.rows, snapshot);
 if (issue !== null) {
   process.stderr.write(`token-radar: board contract failed: ${issue}\n`);
